@@ -1,0 +1,11 @@
+/tmp/
+/archive/
+/references/
+/demos/
+/organization_log.json
+/docs/*
+!/docs/串聯阻抗雙方法比較_設定.md
+**/runtime_prefs/
+**/results*/**
+*.asv
+*.m~
