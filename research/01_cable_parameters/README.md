@@ -10,6 +10,16 @@ summary = run_impedance_comparison;
 
 重跑會更新同名結果。程式從 `../03_ofdm_estimation/results_rlgc/example_A_subcarriers.csv` 核對頻率點。
 
+## 單獨重跑 v2 的 Bessel 與 RK4 比較圖
+
+在本資料夾執行 `summary = run_v2_method_comparison;`，會直接以 E_ref-L v2 的材料與截面設定重算 1–30 MHz 的 1,857 點。結果寫到 `v2_method_results`，包含有上方留白的 `v2_comparison_padded.png`、逐點數據 `v2_data.csv` 與計時及收斂紀錄 `v2_results.json`。
+
+單獨執行時將 `run_v2_method_comparison.m`、`impedance_config_v2.m`、`impedance_config.m`、`solve_impedance.m`、`semiconductor_kappa.m` 放在同一資料夾即可。
+
+用 `run_rk4_accuracy_timing` 可在共同的 0.001% 誤差門檻下比較耗時。程式測試固定每層 16 步與依各層場變化尺度調整的步數，逐點檢查總電阻、電感及內外側與總複數阻抗，再對符合門檻且步數最少的設定與 Bessel 各計時五次。輸出保存於 `results/health_v1_v2/rk4_accuracy_timing.json` 和 `rk4_accuracy_timing_trials.csv`。先前 `run_v2_method_comparison` 的倍率對應高精度加密設定。
+
+2026-12-03 實跑結果顯示，v2 在 1857 點時，減少步數的 RK4 耗時 0.142 秒，Bessel 耗時 0.172 秒；在 46,401 點時分別為 1.690 秒和 5.148 秒。兩種頻率網格的最大電阻差異皆約 0.000699%。以相同的 v2 幾何、材料與 1–30 MHz 頻帶做大量掃頻時，可設定 `cfg.rk4_step_limits = [16,0.85]` 後以 `solve_impedance(f,cfg,'rk4')` 求解。這組設定中的 16 是每層最少步數，v2 實際分配為芯線 515、內半導電層 16、銅屏蔽 18、外半導電層 16 步。變更截面、材料或頻帶後應重新核對誤差。
+
 目前完成範圍為理想化分層截面的串聯阻抗 z、R 與 L；2026-11-13 已接入理想循環 OFDM／LS，詳見 `../03_ofdm_estimation/LAYERED_VALIDATION.md`；老化辨識與實體量測驗證尚未完成。
 
 ## 並聯導納與 G、C 計算方式

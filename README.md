@@ -19,7 +19,8 @@ out = run_rlgc_ofdm_ls(fullfile(tempdir, 'cable_rlgc_ofdm_v2'), false, "layered_
 | --- | --- |
 | [電纜參數](research/01_cable_parameters/README.md) | 以 Bessel 與 Riccati／RK4 比較串聯阻抗，以徑向分層導納求 G、C，並比較健康基準 v1／v2。 |
 | [通道模型](research/02_channel_model/README.md) | 由 RLGC 與源／負載阻抗推導傳播常數、ABCD 矩陣、輸入阻抗及電壓頻率響應。 |
-| [OFDM／LS](research/03_ofdm_estimation/README.md) | 產生導頻、模擬通道和雜訊，比較 LS 估計與模型真值。 |
+| [OFDM／LS](research/03_ofdm_estimation/README.md) | 比較 LS 估計與模型真值，並產生 600 筆健康 v2 通道觀測與入口阻抗標籤。 |
+| [VMD 試驗](research/04_vmd/README.md) | 對健康 v2 案例 A 的 LS 通道幅值做變分模態分解。 |
 
 ## 代表結果
 

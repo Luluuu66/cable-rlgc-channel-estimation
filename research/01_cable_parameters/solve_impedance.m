@@ -16,20 +16,22 @@ zGap=1i*w*cfg.mu/(2*pi)*log(r(3)/r(2));
 info=struct;
 switch lower(method)
     case 'rk4'
+        limits=[32,0.1]; % Minimum per layer and maximum h*abs(k).
+        if isfield(cfg,'rk4_step_limits'), limits=cfg.rk4_step_limits; end
         % Independent regular-center series; no Bessel calls in this branch.
         coreK=sqrt(1i*w*cfg.mu.*kapAl);
         rStart=startScale*1e-6*min(r(1),1/max(abs(coreK)));
         u=pi*kapAl*rStart^2.*(1-coreK.^2*rStart^2/8);
         [u,n1]=integrate_ratio(u,rStart,r(1),kapAl,w,cfg.mu, ...
-            false,refinement);
+            false,refinement,limits);
         [zInner,n2]=integrate_ratio(1./u,r(1),r(2),kapSemi(:,1),w,cfg.mu, ...
-            true,refinement);
+            true,refinement,limits);
         [u,n3]=integrate_ratio(complex(zeros(size(w))),r(5),r(4), ...
-            kapCu,w,cfg.mu,false,refinement);
+            kapCu,w,cfg.mu,false,refinement,limits);
         % Switch to q after the metallic screen. In the semi layer u can
         % change rapidly even when |k| is small; q is well conditioned here.
         [qout,n4]=integrate_ratio(1./u,r(4),r(3),kapSemi(:,2),w,cfg.mu, ...
-            true,refinement);
+            true,refinement,limits);
         zOuter=-qout;
         info.steps=[n1,n2,n3,n4];
         info.start_radius_m=rStart;
@@ -62,15 +64,20 @@ zSeries=zInner+zOuter+zGap;
 zComponents=[zInner,zOuter,zSeries];
 info.column_names={'zInner','zOuter','zSeries'};
 info.units='ohm/m';
-assert(all(isfinite(zComponents(:))),'Nonfinite impedance: inspect stability/poles.');
+assert(all(isfinite(zComponents(:))),'impedance:nonfinite', ...
+    'Nonfinite impedance: inspect stability/poles.');
 end
 
-function [value,nSteps]=integrate_ratio(value,ra,rb,kap,w,mu,isQ,level)
+function [value,nSteps]=integrate_ratio(value,ra,rb,kap,w,mu,isQ,level,limits)
 d=abs(rb-ra);
 if d==0, nSteps=0; return; end
 wave=sqrt(1i*w*mu.*kap);
-maxStep=min(d/32,1/(10*max(abs(wave))));
-nSteps=ceil(d/maxStep)*2^level;
+if isequal(limits,[32,0.1])
+    maxStep=min(d/32,1/(10*max(abs(wave))));
+    nSteps=ceil(d/maxStep)*2^level;
+else
+    nSteps=max(limits(1),ceil(d*max(abs(wave))/limits(2)))*2^level;
+end
 step=(rb-ra)/nSteps;
 for jj=1:nSteps
     rr=ra+(jj-1)*step;

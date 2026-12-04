@@ -8,12 +8,8 @@ f=(1e6:625:30e6).'; omega=2*pi*f;
 v1=impedance_config;
 ofdmF=v1.frequency_hz;
 v1.frequency_hz=f;
-v2=v1; % Shared Config 607 radii, including estimated semiconductor thicknesses.
-v2.rho_al=2.70e-8; v2.rho_cu=1.72e-8;
-v2.epsr_xlpe=2.25-1i*0.001;
-% Mugala et al. (2004), eq. 4, Table 2, gold-electrode Cable 1 con / ins.
-v2.mugala=[0.5,300e-9,105,0.3,0.68e-9,50,4,0.15e-3; ...
-           0.3,100e-9,95,0.5,4e-9,90,2,2.7e-3];
+v2=impedance_config_v2;
+v2.frequency_hz=f;
 configs={v1,v2};
 [isOnGrid,ofdmRows]=ismember(ofdmF,f);
 assert(all(isOnGrid) && numel(f)==46401 && numel(ofdmRows)==1857);

@@ -33,3 +33,22 @@ out = run_rlgc_ofdm_ls;
 新執行的追蹤結構使用 `Zinput_ohm`，代表模型計算的入口阻抗 Ω；歷史資料中的 `Zin` 保留不變。
 
 若只需背景存圖，可用 `out = run_rlgc_ofdm_ls("",false);`。預設顯示的圖形句柄在 `out.figure_handle`。
+
+## 健康 v2 入口阻抗回歸資料
+
+正式批次用來建立健康 v2 電纜的 LS 通道觀測與複數入口阻抗標籤。在 MATLAB 由專案根目錄執行：
+
+```matlab
+addpath(fullfile(pwd,'research','03_ofdm_estimation'));
+run_healthy_v2_regression_600;
+% 已有正式資料時，可指定另一個新資料夾重跑。
+% run_healthy_v2_regression_600(fullfile(pwd,'tmp','healthy_v2_600_replay'));
+```
+
+預設輸出為 `results_healthy_v2_regression_600_32sym`。程式在檔案讀回與完整重播通過後才發布，指定已存在的輸出資料夾時會停止。8 與 32 符號試跑仍可由 `run_healthy_v2_regression_batch` 產生。
+
+- 300 個家族各均勻抽取一個 500–1,000 m 線長與兩個相異的 25–100 Ω 純電阻負載。家族事先分成訓練、驗證、測試 210／45／45 組，共 420／90／90 筆。之後的雜訊副本透過原 `condition_id` 連回 `family_id`，並查 `split.json` 決定集合。
+- 抽樣種子 `20261005` 取自八週計畫。本批在 MATLAB 用 `mt19937ar` 抽樣，`samples.csv` 保留可跨環境重播的實際物理參數。切分沿用試跑的獨立種子 `20261006`。導頻沿用 `20261103`，讓各筆使用同一組 32 符號導頻，固定發送端的變因。雜訊用 `2026100500 + sample_id`，以正式抽樣種子衍生一組可追蹤且與試跑互斥的種子範圍。
+- 源阻抗為 50 Ω。目標接收 SNR 20 dB 用每筆無雜訊接收功率設定 AWGN 變異數，實測值隨雜訊實現波動。OFDM 使用 64 MHz 取樣率、4096 點 FFT，模擬完整正頻率 bin 64–1920 與其共軛鏡射。輸出走 32 符號平均，採零起算 bin `64:2:1918`，共 928 點、1–29.96875 MHz、間距 31.25 kHz。
+- `observations.mat` 包含複數 `H_est` 和 `H_est_db`。`labels.mat` 包含複數 `Z_in`，單位為 Ω。矩陣皆為 **928 頻點 × 600 筆**。兩檔共用 `freq_hz` 與 `bin_zero_based`，沿用試跑欄向量格式存放 `sample_id`、`condition_id`，另存欄向量 `family_id`。`samples.csv` 以相同的樣本順序存放 ID、抽樣值、種子與切分。
+- `validation.json` 保存模型及掃頻檔雜湊、讀回與完整重播驗證結果。`sample_01_channel_and_impedance.png` 顯示一筆通道幅值及入口阻抗實、虛部。
