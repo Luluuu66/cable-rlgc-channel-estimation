@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電纜阻抗反演｜傳統機器學習模型比較</title>
+<style>
+
+*{box-sizing:border-box}body{margin:24px auto;width:min(1150px,94%);font:16px/1.7 "Segoe UI","Microsoft JhengHei",sans-serif;color:#193748;background:#eff3f4;font-variant-numeric:tabular-nums}section,header{margin:16px 0;border-radius:16px;background:white;padding:clamp(15px,3vw,32px)}h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(23px,3vw,34px);line-height:1.4}h2{font-size:21px}header{background:#10384c;color:white}header b{color:#88eed3}small{color:#476777;font-size:14px}input,select{padding:7px;border:1px solid #c5d6db;border-radius:8px;color:inherit;background:white;font:inherit;max-width:100%;margin:5px 0}summary,select{cursor:pointer}summary{font-weight:bold;color:#006c64}input{width:100%}#dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}#dict div,.box{background:#edf6f6;border-radius:10px;padding:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:15px}td,th{border-bottom:1px solid #dfebef;padding:8px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}th{color:#52717d;font-size:14px}.best{font-weight:bold;color:#006657;background:#def6ed}.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}svg{width:100%;display:block}details{margin:12px 0}a{color:#006c64}.tag{font-size:14px;letter-spacing:1px}#legend{display:flex;gap:16px;flex-wrap:wrap}header .line{border-top:1px solid #ffffff45;margin-top:18px;padding-top:16px}header .line div{flex:auto}header .line b{display:block;font-size:24px}@media(max-width:650px){td,th{padding:6px;font-size:13px}#legend{gap:7px;font-size:14px}header .line b{font-size:20px}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:16px 0} .cards div{background:#f1f7f8;padding:12px;border-radius:12px}.cards b{display:block;font-size:23px;color:#007765}.note{font-size:14px;color:#4b6674}#legend{flex-wrap:wrap}#legend span{font-weight:bold}h3{font-size:17px}
+#family{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin:10px 0}
+#family span{font-size:14px;border-radius:6px;padding:6px;text-align:center;background:#def6ed;color:#006657}
+#family .loss{background:#ffeadf;color:#963615}
+</style>
+<body><div class="line tag">電纜通道研究　/　06　·　傳統機器學習 <span>健康 v2　·　2026.12.12</span></div>
+<section id="terms"><h2>預測電纜輸入阻抗｜專有名詞速查</h2>
+<p><b>混合 SNR 訓練</b>把七種訊噪比的觀測一起用來訓練。SNR 越小，雜訊相對越強。<b>RMSE</b> 是均方根誤差，以歐姆（Ω）表示，越小代表預測阻抗越接近模擬真值。</p>
+<p><b>隨機森林</b>將多棵決策樹的預測取平均。<b>XGBoost</b> 與 <b>LightGBM</b> 逐輪加入新的樹來修正先前的誤差。<b>LS-SVM</b> 是先前使用的最小平方支持向量機。</p>
+<details><summary>查看全部定義、模型和指標公式</summary><input id="search" type="search" aria-label="名詞搜尋" placeholder="搜尋 PCA、核函數、家族等"><div id="dict"><!--terms--></div></details></section>
+<header>混合訓練　/　4 種輸入　/　7 個測試 SNR
+<h1 id="headline"></h1><p id="sub"></p></header>
+<section><h2>01　哪種模型與特徵搭配最好？</h2>
+<p>A 只用原始通道 H。其他三組分別加八個特徵。D 使用 VMD 模態峰峰值與中心頻率，E 使用四個頻段的平均和標準差，P2 使用幅值 PCA 的前八個分數。</p>
+<label>比較指標　<select id="metric"><option value="rmse">合併 RMSE (Ω)</option><option value="mae">MAE (Ω)</option><option value="nmse_db">NMSE (dB)</option><option value="worst">最差 RMSE (Ω)</option></select></label>
+<div class="scroll"><table><thead><tr><th>模型</th><th>A　原始 H</th><th>D　加 VMD</th><th>E　加統計</th><th>P2　加幅值 PCA</th></tr></thead><tbody id="table"></tbody></table></div>
+<small>同欄最低值標綠，四種指標皆越低越好。「最差」取七個 SNR 中最高的 RMSE，括號內為對應的 SNR。表格可橫向捲動。</small>
+<div id="cards" class="cards"></div>
+<p class="box" id="floor"></p></section>
+<section><div class="line"><h2>02　訊噪比改變時，模型表現如何？</h2><select id="feature" aria-label="輸入特徵"></select></div>
+<div id="legend"></div><svg id="plot" role="img" aria-label="五組預測的七種測試誤差"></svg><p id="hint" class="box"></p>
+<div class="scroll"><table><thead id="head"></thead><tbody id="curves"></tbody></table></div>
+<small>移動游標或點選曲線可讀取數值。圖表以 RMSE（Ω）比較。橫軸是接收端目標 SNR，單位為 dB。</small></section>
+<section><h2>03　比較兩組預測的家族差異</h2>
+<label>對照　<select id="ref"></select></label>　<label>候選　<select id="target"></select></label>
+<p id="effect" class="box"></p>
+<details><summary>展開 45 個家族的 RMSE 降幅</summary>每格上方為家族編號，正值表示候選模型改善，負值表示退步。<div id="family"></div></details>
+<small>每個家族合併兩個負載、七種雜訊強度與全部頻點，以家族為單位配對重抽 10,000 次。95% 區間只反映固定模型下的家族抽樣變異，跨零代表差異方向仍不確定。多項比較未校正。</small></section>
+<section><h2>04　樹的數量怎麼選？</h2><p>每組用驗證集還原後的完整頻譜 RMSE 選擇樹數或提升輪數，下表標綠的是入選值。若 48 輪最低，仍可能受搜尋上限限制。</p>
+<div class="scroll"><table><thead><tr><th>模型與輸入</th><th>12</th><th>24</th><th>48</th><th>測試 RMSE (Ω)</th></tr></thead><tbody id="tuning"></tbody></table></div>
+<p id="boundary" class="note"></p></section>
+<section><h2>05　實驗限制與判讀</h2>
+<p>只用原始通道時，XGBoost 比同為 128 維的 LS-SVM 低 4.96%（95% 區間 1.30%～9.72%）。但與 LightGBM 相比僅低 0.56%，區間 −0.83%～1.96% 跨零，兩者差距仍不明確。</p><p>加入分頻段統計後，LS-SVM 的 128 維對照降至 3.1797 Ω，同樣輸入下 XGBoost 為 3.9178 Ω，45 個測試家族均由 LS-SVM 領先。XGBoost 本身從 A 換成 E，RMSE 上升 0.58%，降幅區間跨零。</p><p>重建隨機森林後，D 和 E 各有 2,897 個切分節點，分別只有 6 個和 3 個使用額外特徵。630 筆測試觀測在這兩組森林的每棵樹中皆落入相同編號的葉節點，兩者在測試集的預測差異小於 10⁻¹² Ω。這個結果只適用本次欄位抽樣和訓練設定。</p>
+<p>420 筆訓練、90 筆驗證、90 筆測試分別來自 210、45、45 個不重疊的電纜家族。每筆有七個雜訊版本，合計 2,940 筆訓練觀測、630 筆驗證和 630 筆測試。分屬同一電纜條件的七筆觀測使用相同標籤與相同雜訊序列，只改變雜訊振幅。</p>
+<p>三種樹模型以訓練資料擬合的阻抗主成分為輸出。只用訓練集估計轉換方向、平均與尺度。LS-SVM 沿用03_snr/mixed的完整輸出預測，另列相同 128 維投影對照。所有模型以還原後的 928 點複數阻抗評分。</p>
+<p>本輪比較固定結構的樹模型，只選樹數或提升輪數。LS-SVM 先前對每種輸入比較了 77 組核參數。兩者搜尋預算與輸出表示不同，結果僅適用於本次設定。這批測試家族已用於多輪探索，尚未以新家族、老化電纜或實際量測確認。</p>
+<details><summary>訓練細節與選值理由</summary>
+<p>為兼顧多輸出成本與頻譜保留程度，將阻抗實部和虛部串接的 1,856 維向量投影至 128 維。64、128、256 維分別保留訓練集 87.61%、99.23%、99.995% 的變異。選 128 是這三個候選中最小且超過 99% 的維度。主成分分數各自標準化，避免高變異分量主導隨機森林的切分。</p>
+<p>隨機森林使用重抽樣、每次切分約 √特徵數個候選、最大深度 14、每葉至少 3 筆。這些限制用於控制高維輸入的搜尋量與過細分割。它同時預測 128 個分數。</p>
+<p>兩種提升樹分別對 128 個分數訓練，學習率 0.1、最大深度 4、最多 31 個分箱，每棵樹抽取 10% 欄位。LightGBM 最多 16 葉，每葉至少 8 筆。採淺樹、較粗的分箱及欄位抽樣，以控制逐分量訓練成本。新增的八個摘要特徵在抽樣時與其他欄位同等對待。這些是首輪經驗設定，未搜尋最適值。</p>
+<p>樹數或提升輪數採 12、24、48 的倍增間距，限制首輪運算量。兩種提升樹的輪數是每個輸出分數的輪數。固定種子 42，方便重跑。</p></details><a href="#terms">回到名詞速查 ↑</a></section>
+
+<script>
+const [summary,scores,pairs,validation,floor,families]=/*data*/null;
+const $=id=>document.getElementById(id),names={RF:'隨機森林',XGB:'XGBoost',LGB:'LightGBM',LS128:'LS-SVM 投影 128 維',LS:'LS-SVM 完整輸出'},inputs={A:'A 原始 H',D:'D 加 VMD',E:'E 加分頻段統計',H_db:'P2 加幅值 PCA'};
+const models=Object.keys(names),keys=Object.keys(inputs),trees=models.slice(0,3),levels=[0,5,10,15,20,25,30],colors=['#7a629c','#cc581e','#3164ac','#a17a00','#007967'];
+const get=(m,k)=>summary.find(r=>r.model===m&&r.key===k),val=(m,k,s)=>scores.find(r=>r.model===m&&r.key===k&&r.snr===s).rmse_ohm;
+const td=(x,b=false)=>'<td class="'+(b?'best':'')+'">'+x+'</td>',tr=x=>'<tr>'+x+'</tr>',fmt=x=>x.toFixed(4);
+$('search').oninput=e=>document.querySelectorAll('#dict div').forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase()));
+const best=summary.filter(r=>trees.includes(r.model)).sort((a,b)=>a.rmse-b.rmse)[0];
+$('headline').innerHTML='樹模型中，'+names[best.model]+' 搭配 '+inputs[best.key]+' 的誤差最低，為 <b>'+fmt(best.rmse)+' Ω</b>';
+$('sub').textContent='以下比較七個 SNR 的合併 RMSE。相同輸入下，LS-SVM 投影至同一輸出空間的誤差為 '+fmt(get('LS128',best.key).rmse)+' Ω，完整輸出為 '+fmt(get('LS',best.key).rmse)+' Ω。';
+$('cards').innerHTML=trees.map(m=>{let r=summary.filter(r=>r.model===m).sort((a,b)=>a.rmse-b.rmse)[0];return '<div>'+names[m]+' 最低 RMSE<b>'+fmt(r.rmse)+' Ω</b>'+inputs[r.key]+'</div>'}).join('');
+$('floor').textContent='128 維輸出空間的測試投影誤差下限為 '+fmt(floor)+' Ω。即使知道真值，在這個空間也無法達到完整 LS-SVM 加分頻段統計的 2.7747 Ω。比較演算法時，請先看同樣受限的 LS-SVM 投影對照。';
+function table(){let f=$('metric').value;$('table').innerHTML=models.map(m=>tr(td(names[m])+keys.map(k=>{let r=get(m,k);return td(fmt(r[f])+(f==='worst'?' ('+r.snr+' dB)':''),r[f]===Math.min(...models.map(q=>get(q,k)[f])))}).join(''))).join('')}
+$('metric').onchange=table;table();
+for(const k of keys)$('feature').add(new Option(inputs[k],k));$('feature').value=best.key;
+$('legend').innerHTML=models.map((m,i)=>'<span style="color:'+colors[i]+'">━ '+names[m]+'</span>').join('');
+$('head').innerHTML=tr('<th>測試 SNR</th>'+levels.map(s=>'<th>'+s+' dB</th>').join(''));
+function plot(){
+const el=$('plot'),k=$('feature').value,W=Math.max(260,el.clientWidth),x=i=>46+(W-65)*i/6,v=models.map(m=>levels.map(s=>val(m,k,s))),lo=Math.floor(Math.min(...v.flat())*2)/2,hi=Math.ceil(Math.max(...v.flat())*2)/2,y=t=>250-215*(t-lo)/(hi-lo);
+$('curves').innerHTML=models.map((m,j)=>tr(td(names[m])+v[j].map((t,i)=>td(fmt(t),t===Math.min(...v.map(q=>q[i])))).join(''))).join('');
+let svg='<g fill="#476777" font-size="12"><text x="5" y="18">RMSE (Ω)</text>';
+for(let i=0;i<=5;i++){let t=lo+(hi-lo)*i/5;svg+='<path stroke="#dde6ec" d="M46 '+y(t)+'H'+(W-19)+'"/><text x="41" y="'+(y(t)+4)+'" text-anchor="end">'+t.toFixed(2)+'</text>'}
+svg+=levels.map((s,i)=>'<text x="'+x(i)+'" y="273" text-anchor="middle">'+s+'</text>').join('')+'<text x="'+W/2+'" y="295" text-anchor="middle">SNR (dB)</text></g>';
+v.forEach((a,j)=>svg+='<polyline stroke="'+colors[j]+'" stroke-width="2.3" fill="none" points="'+a.map((t,i)=>x(i)+','+y(t)).join(' ')+'"/>'+a.map((t,i)=>'<circle cx="'+x(i)+'" cy="'+y(t)+'" r="3.2" fill="'+colors[j]+'"/>').join(''));
+el.setAttribute('viewBox','0 0 '+W+' 305');el.innerHTML=svg+'<path id="cross" stroke="#526976" stroke-dasharray="3 4"/>';
+function read(i){$('cross').setAttribute('d','M'+x(i)+' 26V250');$('hint').textContent=levels[i]+' dB　'+models.map((m,j)=>names[m]+' '+fmt(v[j][i])+' Ω').join('　')}
+el.onpointerdown=el.onpointermove=e=>read(Math.max(0,Math.min(6,Math.round((e.clientX-el.getBoundingClientRect().left-46)*6/(W-65)))));read(0)}
+$('feature').onchange=window.onresize=plot;plot();
+for(let id of ['ref','target'])for(let m of models)for(let k of keys)$(id).add(new Option(names[m]+' · '+inputs[k],m+'_'+k));
+$('ref').value='LS128_'+best.key;$('target').value=best.model+'_'+best.key;
+function effect(){
+let r=pairs.find(x=>x.ref===$('ref').value&&x.tgt===$('target').value);
+$('family').innerHTML=!r?'':families.map(f=>{let pct=100*(1-f[r.tgt]/f[r.ref]);if(Math.abs(pct)<1e-9)pct=0;return '<span class="'+(pct<0?'loss':'')+'">#'+f.id+'<br><b>'+(pct>0?'+':'')+pct.toFixed(2)+'%</b></span>'}).join('');
+$('effect').textContent=r&&r.ties===45?'45 個家族的 RMSE 均相同（數值容差內）。':r?'候選的合併 RMSE '+(r.pct>=0?'降低':'增加')+Math.abs(r.pct).toFixed(2)+'%，降幅 95% 區間為 '+r.lo.toFixed(2)+'% 至 '+r.hi.toFixed(2)+'%。候選勝出 '+r.won+' / 45 個家族。':'請選兩個不同組合。'}
+$('ref').onchange=$('target').onchange=effect;effect();
+$('tuning').innerHTML=trees.map(m=>keys.map(k=>tr(td(names[m]+' · '+inputs[k])+validation.filter(r=>r.model===m&&r.key===k).map(r=>td(fmt(r.rmse),r.selected)).join('')+td(fmt(get(m,k).rmse)))).join('')).join('');
+$('boundary').textContent='12 組樹模型中，有 '+validation.filter(r=>r.selected&&r.trees===48).length+' 組在 48 棵樹或 48 輪取得最低驗證誤差。樹數是同一訓練過程的三個檢查點。';
+</script></body></html>

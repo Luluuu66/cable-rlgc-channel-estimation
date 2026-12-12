@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02｜VMD 特徵消融實驗</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f5;color:#19384b;font:16px/1.7 "Segoe UI","Microsoft JhengHei",sans-serif;margin:24px auto;width:min(94%,1080px);font-variant-numeric:tabular-nums}
+section,header,details{background:white;border-radius:16px;padding:clamp(15px,3vw,32px);margin:16px 0}header{background:#103448;color:white}header b{color:#86ead4}summary{cursor:pointer;font-weight:bold}
+h1,h2{margin:6px 0;line-height:1.4}h1{font-size:clamp(23px,3.3vw,36px)}h2{font-size:21px}p{margin:10px 0}
+#dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:10px}#dict div,#result{background:#ecf6f4;padding:13px;border-radius:10px}
+select,input{padding:8px;border:1px solid #b9c9d2;border-radius:8px;font:inherit;max-width:100%;margin:6px 0;color:inherit}input{width:100%}
+.scroll{overflow:auto}table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse;font-size:15px}td,th{padding:9px;border-bottom:1px solid #dfebed}th{font-size:13px}td:first-child,th:first-child{text-align:left}tr.best{color:#006958;background:#e4f6f1;font-weight:bold}i{display:inline-block;background:#9fb6c4;height:10px;border-radius:4px;margin-right:12px}.best i{background:#078573}small{color:#4b6876;font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(83px,1fr));gap:6px;margin-top:14px}#grid div{font-size:14px;text-align:center;border-radius:7px;background:#dff4ec;color:#046551;padding:6px}#grid .bad{background:#ffeadf;color:#963615}
+@media(max-width:720px){i{display:none}td,th{padding:6px}}
+</style>
+<body>電纜通道研究　/　02　·　健康 v2　·　2026.12.12
+<details open><summary>專有名詞速查　·　點此收合</summary>
+<p><b>消融實驗</b>是替換或移除模型輸入，觀察預測表現如何改變。<b>VMD</b> 把曲線拆成振盪快慢不同的成分。<b>RMSE</b> 是均方根誤差，越小越準。</p>
+<details style="padding:0"><summary>展開全部定義與公式</summary><input id="search" type="search" placeholder="查詢名詞，例如峰峰值、標準差、核函數" aria-label="查詢專有名詞"><div id="dict"><!--terms--></div></details></details>
+<header>探索性分析　/　六組 LS-SVM 回歸
+<h1>分頻段統計的誤差比完整 VMD 低 <b>20.19%</b></h1>
+<p>同樣保留原始通道 H 並增加八個數值，E 組用四個頻段的平均值和標準差，測試 RMSE 為 2.9007 Ω。D 組用四個模態的峰峰值與中心頻率，為 3.6345 Ω。全部 45 個測試家族都由 E 組勝出。</p></header>
+<section><h2>01　六種輸入，哪一組預測最準？</h2>
+<label>資料集　<select id="split"><option value="test">測試 · 90 筆</option><option value="validation">驗證 · 90 筆</option></select></label>
+<div class="scroll"><table><thead><tr><th>輸入特徵</th><th>維度</th><th>RMSE (Ω)</th><th>MAE (Ω)</th><th>NMSE (dB)</th><th>核寬 σ</th><th>正則化 λ</th></tr></thead><tbody id="tab"></tbody></table></div>
+<small>橫條從零起算。三項誤差越低越好，綠色標出 RMSE 最低的一組。手機可左右捲動。</small>
+<p>B 組的峰峰值描述振幅範圍，C 組的中心頻率描述模態的振盪快慢。D 組把兩者合併，測試 RMSE 僅比 B、C 各低 0.97% 和 0.73%，兩個降幅區間都跨零。驗證集上則是 B 優於 D。</p>
+<p>F 組只用八個 VMD 特徵，測試 RMSE 比 A 組高 50.20%。在這套設定下，刪掉原始通道資訊會降低準確度。</p></section>
+<section><h2>02　比較任意兩組在 45 個測試家族的差異</h2>
+<label>對照 <select id="ref"></select></label>　<label>候選 <select id="candidate"></select></label>
+<p id="result" aria-live="polite"></p><small>每格為家族編號及 RMSE 降幅，正值代表候選較好。家族內兩筆樣本合算，整體降幅由全部測試點合算。</small>
+<div id="grid"></div>
+<p>95% 區間以 45 個家族配對重抽 10,000 次取得，只反映固定模型的抽樣變異。這些比較共用同一批資料，未校正多重比較，不能視為獨立驗證。</p></section>
+<section><h2>03　如何解讀這次結果？</h2>
+<p>完整 VMD 比原始 H 降低 9.12% 的 RMSE，但簡單的分頻段統計降低了 27.46%。目前應優先保留 E 組作為對照，並在新電纜家族與不同訊噪比下重測。尚無法據此判定 VMD 在其他雜訊環境的表現。</p>
+<p>本次沿用已看過的測試集，僅限健康電纜、32 個 OFDM 符號、目標接收 SNR 20 dB 的模擬資料。C、D、E 的 λ 落在搜尋下限，結果只代表此次搜尋範圍。</p>
+<small>420 筆訓練、90 筆驗證、90 筆測試。用訓練集標準化，H 與額外特徵兩區塊等權。每組搜尋 7 種核寬與 11 種正則化強度，按驗證 RMSE 選參。D 和 E 選到相同參數。</small></section>
+<script>
+const [metrics,pairs,families]=/*data*/null;
+const $=id=>document.getElementById(id),names={A:'原始 H',B:'H + VMD 峰峰值',C:'H + VMD 中心頻率',D:'H + 完整 VMD',E:'H + 分頻段統計',F:'僅 VMD 特徵'};
+$('search').oninput=e=>document.querySelectorAll('#dict div').forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase()));
+function table(){
+const rows=metrics.filter(r=>r.split===$('split').value),best=Math.min(...rows.map(r=>+r.rmse_ohm));
+$('tab').innerHTML=rows.map(r=>'<tr class="'+(+r.rmse_ohm===best?'best':'')+'"><td>'+r.model+'　'+names[r.model]+'</td><td>'+r.dim+'</td><td><i style="width:'+r.rmse_ohm*22+'px"></i>'+(+r.rmse_ohm).toFixed(4)+'</td><td>'+(+r.mae_ohm).toFixed(4)+'</td><td>'+(+r.nmse_db).toFixed(2)+'</td><td>'+r.width+'</td><td>'+r.lam+'</td></tr>').join('')}
+function compare(){
+const a=$('ref').value,b=$('candidate').value,p=pairs.find(r=>r.ref===a&&r.model===b);
+$('result').textContent=p?b+' 相對 '+a+' 的 RMSE '+(+p.pct>0?'降低':'增加')+Math.abs(p.pct).toFixed(2)+'%。降幅的 95% 區間為 '+(+p.low).toFixed(2)+'% 至 '+(+p.high).toFixed(2)+'%。候選勝出 '+p.won+' / 45 個家族。':'請選兩個不同組別。';
+$('grid').innerHTML=p?families.map(r=>{const d=100*(1-r[b]/r[a]);return '<div class="'+(d<0?'bad':'')+'">#'+r.family+'<br><b>'+(d>0?'+':'')+d.toFixed(2)+'%</b></div>'}).join(''):''}
+for(const id of ['ref','candidate']){for(const k in names)$(id).add(new Option(k+' '+names[k],k));$(id).onchange=compare}
+$('ref').value='D';$('candidate').value='E';$('split').onchange=table;table();compare();
+</script></body></html>

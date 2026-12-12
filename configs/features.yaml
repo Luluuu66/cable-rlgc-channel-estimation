@@ -1,0 +1,10 @@
+{
+  "input_components": 8,
+  "output_components": 128,
+  "tree_inputs": [
+    "A",
+    "D",
+    "E",
+    "H_db"
+  ]
+}

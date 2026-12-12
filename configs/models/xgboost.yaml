@@ -1,0 +1,10 @@
+{
+  "objective": "reg:squarederror",
+  "tree_method": "hist",
+  "max_bin": 31,
+  "max_depth": 4,
+  "eta": 0.1,
+  "colsample_bytree": 0.1,
+  "nthread": 4,
+  "base_score": 0.0
+}

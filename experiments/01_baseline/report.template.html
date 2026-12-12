@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電纜阻抗反演｜健康 v2 實驗報告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#132f40;font:16px/1.65 "Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}main,header{width:min(1100px,94%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;font-size:14px}header b{letter-spacing:1px}small,.note{font-size:14px;color:#526b76}article,section{padding:clamp(18px,3vw,36px);border-radius:18px;margin-bottom:20px;background:white;border:1px solid #dce5e4}article{background:#103448;color:white;border:0}article small{color:#91e4ce;letter-spacing:2px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,3.2vw,38px);line-height:1.4;margin:12px 0}h2{font-size:22px}article p{color:#d8e9ed}strong{color:#007866}article strong{color:#7ee3c8}.kpis{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid #ffffff38;padding-top:18px}.kpis b{display:block;font-size:clamp(20px,3vw,32px);line-height:1.35}.kpis div{font-size:14px;color:#bed4db}.kpis b{color:white}button,select{font:inherit;font-size:14px;color:#183b4d;background:white;border:1px solid #c7d6da;padding:7px 11px;border-radius:8px;cursor:pointer}button:hover,button.active{color:white;background:#136c63}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}td,th{padding:11px;text-align:right;border-bottom:1px solid #e4ebed}th{font-size:13px;color:#58717a}td:first-child,th:first-child{text-align:left}tr:last-child td{background:#e7f7f2;font-weight:bold;color:#006956}.bar{display:inline-block;background:#afc1cf;height:10px;border-radius:4px;margin-right:12px}tr:last-child .bar{background:#078570}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#families{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:16px 0}#families button{padding:9px 0;border:0;border-radius:5px;font-weight:600;font-size:12px}#families button:hover,#families .picked{outline:2px solid #102f44;outline-offset:1px}#familyinfo,#sampleinfo{padding:12px;background:#f1f6f6;border-radius:8px;font-size:15px}#familyinfo button{margin-left:8px}#chart{display:block;width:100%;touch-action:pan-y}#legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}#read{font:14px/1.8 Consolas,monospace;min-height:30px}summary{font-weight:bold;cursor:pointer}footer{padding:0 0 30px}li{margin-bottom:8px}@media(max-width:920px){#families{grid-template-columns:repeat(9,1fr)}}@media(max-width:650px){#families{grid-template-columns:repeat(5,1fr)}.kpis{gap:10px}.kpis div{font-size:12px}.bar{display:none}h2{font-size:19px}header{font-size:12px}.kpis b{font-size:19px}td,th{padding:8px}header small{font-size:12px}}@media print{section,article{break-inside:avoid}body{print-color-adjust:exact}button,select{font-size:11px}}
+</style>
+<header><b>電纜通道研究　/　實驗 01</b><small>健康 v2　·　2026.12.12　·　重跑驗證</small></header>
+<main>
+<style>
+#terms details{border-top:1px solid #dce5e4;padding:11px 0}#terms dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:12px;margin-bottom:0}#terms dl div{background:#f1f6f6;padding:14px;border-radius:9px}dt,a{font-weight:bold;color:#006956}dd{margin:4px 0 0;font-size:15px}input{border:1px solid #a6bfc2;padding:9px;border-radius:8px;font:inherit;max-width:100%;flex:1;min-width:160px}#terms summary{color:#17445a}@media print{#terms{break-inside:auto}#terms dl div{break-inside:avoid}}
+</style>
+<section id="terms"><div class="row"><h2>電纜阻抗反演｜專有名詞速查</h2><a href="#results">直接看實驗結果 ↓</a></div>
+<p>我們先估計訊號通過電纜後的變化，再用這些變化預測阻抗，最後比較四種方法與模擬真值的差距。</p>
+<div class="tools"><input id="find" type="search" aria-label="搜尋專有名詞" placeholder="搜尋縮寫或中文，例如 VMD、阻抗"><button id="expand">全部展開</button><button id="fold">全部收合</button></div>
+<p hidden id="empty">找不到符合的名詞，請試試較短的關鍵字。</p>
+<!--terms-->
+</section>
+<script>
+const searchBox=document.getElementById('find'), groups=[...document.querySelectorAll('#terms details')];
+function filterTerms(mode){
+ const q=searchBox.value.trim().toLowerCase();
+ groups.forEach((group,i)=>{
+ const items=[...group.querySelectorAll('dl div')];
+ items.forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(q));
+ group.hidden=items.every(el=>el.hidden);
+ group.open=q!==''||mode==='all'||(mode==='default'&&i===0)
+ });
+ document.getElementById('empty').hidden=groups.some(g=>!g.hidden)
+}
+searchBox.oninput=()=>filterTerms('default');
+document.getElementById('expand').onclick=()=>{searchBox.value='';filterTerms('all')};
+document.getElementById('fold').onclick=()=>{searchBox.value='';filterTerms('none')};
+</script><article id="results"><small>OFDM　/　複數輸入阻抗反演</small>
+<h1>加入 VMD 特徵後，測試誤差降低 <strong>9.12%</strong></h1>
+<p>用通道響應預測電纜輸入阻抗時，LS-SVM 的均方根誤差從 3.9990 Ω 降至 3.6345 Ω。四組中，加入 VMD 的模型表現最好。</p>
+<div class="kpis"><div><b>3.6345 Ω</b>最低測試 RMSE</div><div><b>36 / 45</b>誤差下降的家族</div><div><b>66 / 90</b>誤差下降的樣本</div></div></article>
+<section><div class="row"><h2>01　四組模型的預測誤差</h2><select id="split" aria-label="資料分割"><option value="test">測試集 · 90 筆</option><option value="validation">驗證集 · 90 筆</option></select></div>
+<p class="note"><a href="#terms">回查名詞 ↑</a>　這裡的 RMSE 是均方根誤差，單位為歐姆（Ω）。三項指標都越低越好。橫條從零起算，長度代表 RMSE。切換資料集只影響這張表。</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th>RMSE (Ω)</th><th>MAE (Ω)</th><th>NMSE (dB)</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p style="margin-top:18px">測試集上，Ridge 比逐頻平均降低 31.77% 的 RMSE，LS-SVM 比 Ridge 再降低 2.79%。加入 VMD 後的改善幅度更大。</p>
+<small>RMSE 對大誤差較敏感。MAE 是複數誤差模長的平均。NMSE 以模擬真值總能量為基準，用分貝表示。</small></section>
+<section><h2>02　哪些電纜家族受益？</h2>
+<p>每個家族包含同長度、不同負載的兩筆樣本。每格是一個家族的 RMSE 降幅，按降幅排序。<strong>綠色為改善</strong>，<b style="color:#a84422">橘色負值為退步</b>。點選格子可查看兩筆樣本。</p>
+<div id="families"></div><div id="familyinfo"></div>
+<p class="note" style="margin-top:14px">整體降幅 9.12% 是由全部測試誤差計算。以家族為單位配對重抽 10,000 次，95% 區間為 4.69%～15.27%，只反映固定模型下的測試家族抽樣變異。</p></section>
+<section id="spectra"><h2>03　逐筆查看阻抗曲線</h2>
+<p class="note"><a href="#terms">回查名詞 ↑</a>　實部是電阻分量，虛部是電抗分量，幅值表示阻抗大小。預設顯示 VMD 模型誤差接近中位數的樣本。改善與退步按兩模型的 RMSE 差值（Ω）排序。</p>
+<div class="tools"><select id="sample" aria-label="測試樣本"></select><button id="mid">接近中位數</button><button id="win">改善最多</button><button id="loss">退步最多</button><button id="worst">VMD 誤差最大</button></div>
+<div id="sampleinfo"></div>
+<div class="tools"><select id="model" aria-label="對照模型"><option value="3">LS-SVM</option><option value="2">Ridge</option><option value="1">平均阻抗</option></select>
+<select id="part" aria-label="顯示分量"><option>實部 Re(Z)</option><option>虛部 Im(Z)</option><option>幅值 |Z|</option><option>複數誤差模長</option></select>
+<select id="band" aria-label="頻率範圍"><option>全部頻率</option><option>1–5 MHz</option><option>5–10 MHz</option><option>10–15 MHz</option><option>15–20 MHz</option><option>20–25 MHz</option><option>25–30 MHz</option></select></div>
+<div id="legend"></div><svg id="chart" role="img" aria-label="阻抗隨頻率變化曲線"></svg><div id="read"></div>
+<small>在圖上移動或點選即可讀值。頻譜較密時，可縮小頻率範圍。每筆 RMSE 均使用完整 928 點的複數誤差。</small></section>
+<section><h2>04　這次結果能說明什麼？</h2>
+<p>在健康電纜、20 dB 接收訊噪比的模擬下，加入 VMD 的整套流程降低了測試誤差。但有 9 個家族退步，且兩組核參數分別調整，仍需加入其他統計特徵對照，才能判斷 VMD 是否有獨特優勢。</p>
+<p>目前尚未驗證實體電纜、低訊噪比、老化或故障分類。第四組的正則化參數落在搜尋下限，後續調整應另用獨立資料確認。</p>
+<details><summary>查看資料分割、模型設定與驗證方式</summary><ul>
+<li>600 筆健康模擬按 300 個長度家族分割。訓練 420 筆、驗證 90 筆、測試 90 筆。32 個 OFDM 符號，1–29.96875 MHz，間隔 31.25 kHz。長度及負載只供查閱。</li>
+<li>平均模型使用訓練集逐頻複數平均。其餘模型使用通道響應實部與虛部，第四組另加四個 VMD 模態的峰峰值及中心頻率。兩區塊等權，標準化只使用訓練資料。</li>
+<li>MATLAB VMD 對通道對數幅值分解，懲罰因子 1000，乘子更新率 0.0001，最多 2000 次。600 筆均收斂，中位 49 次。本次採八維增補特徵。</li>
+<li>按驗證 RMSE 選參。Ridge λ = 1，LS-SVM σ = 2、λ = 0.1，加入 VMD 後 σ = 1、λ = 10⁻⁶。以增廣方程重算，最大預測差小於 5 × 10⁻¹² Ω。</li></ul></details></section>
+<footer class="note">資料來源　results/01_baseline/test.npz、metrics.csv、paired.csv 與上游 samples.csv。曲線保留六位小數，統計使用原始精度。可離線查看。</footer></main>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id),names=['模擬真值','平均阻抗','Ridge','LS-SVM','VMD + LS-SVM'],fmt=x=>x.toFixed(4);
+function table(){
+ $('metrics').innerHTML=D.metrics.filter(r=>r.split===$('split').value).map((r,i)=>'<tr><td>'+names[i+1]+'</td><td><span class="bar" style="width:'+r.rmse_ohm*26+'px"></span>'+fmt(+r.rmse_ohm)+'</td><td>'+fmt(+r.mae_ohm)+'</td><td>'+(+r.nmse_db).toFixed(2)+'</td></tr>').join('')
+}
+$('split').onchange=table;table();
+const v=D.scores[3],delta=v.map((x,i)=>D.scores[2][i]-x),mid=v.indexOf([...v].sort((a,b)=>a-b)[44]);
+D.ids.forEach((id,i)=>$('sample').add(new Option('樣本 #'+id,i)));
+function family(f){
+ const [g,p,a,b]=f;
+ document.querySelectorAll('#families button').forEach(el=>el.classList.toggle('picked',+el.dataset.g===g));
+ $('familyinfo').innerHTML='家族 '+g+'　RMSE '+(p>0?'降低':'增加')+Math.abs(p).toFixed(2)+'%　'+[a,b].map(i=>'<button onclick="choose('+i+');$(\'spectra\').scrollIntoView()">查看 #'+D.ids[i]+'</button>').join('')
+}
+D.fam.forEach(f=>{
+ let b=document.createElement('button'); b.dataset.g=f[0];b.title='家族 '+f[0]+' / '+f[1].toFixed(2)+'%';b.textContent=(f[1]>0?'+':'−')+Math.abs(f[1]).toFixed(1)+'%';
+ b.style.background=f[1]>0?'#d6f1e8':'#ffe2d1';b.style.color=f[1]>0?'#075c50':'#983d19';b.onclick=()=>family(f);$('families').append(b)
+});
+function choose(i){$('sample').value=i;family(D.fam.find(f=>f[0]===D.group[i]));draw()}
+$('mid').onclick=()=>choose(mid);$('win').onclick=()=>choose(delta.indexOf(Math.max(...delta)));$('loss').onclick=()=>choose(delta.indexOf(Math.min(...delta)));$('worst').onclick=()=>choose(v.indexOf(Math.max(...v)));
+$('sample').onchange=()=>choose(+$('sample').value);
+for(const id of ['part','model','band'])$(id).onchange=draw;
+function draw(){
+ const i=+$('sample').value,m=+$('model').value,p=$('part').selectedIndex,b=$('band').selectedIndex,F=D.freq,svg=$('chart');
+ $('sampleinfo').textContent='家族 '+D.group[i]+'　長度 '+D.cond[i][0]+' m　負載 '+D.cond[i][1]+' Ω　｜　'+names[m]+' '+fmt(D.scores[m-1][i])+' Ω　→　VMD + LS-SVM '+fmt(v[i])+' Ω';
+ const ids=p===3?[m,4]:[0,m,4],colors=['#183447','#ca6218','#ca6218','#ca6218','#008979'];
+ $('legend').innerHTML=ids.map(k=>'<b style="color:'+colors[k]+'">━ '+names[k]+'</b>').join('');
+ const l=b?Math.max(1,(b-1)*5):1,r=b?b*5:30,ix=F.map((x,j)=>j).filter(j=>F[j]>=l&&F[j]<=r);
+ const series=ids.map(k=>{const [a,c]=D.z[k][i],[u,w]=D.z[0][i];return ix.map(j=>p===0?a[j]:p===1?c[j]:p===2?Math.hypot(a[j],c[j]):Math.hypot(a[j]-u[j],c[j]-w[j]))});
+ const W=Math.max(svg.clientWidth,260),H=320,x=j=>49+(F[ix[j]]-l)/(r-l)*(W-70),values=series.flat(),lo=Math.min(...values),hi=Math.max(...values),pad=(hi-lo)*.06||1,min=p===3?0:lo-pad,max=hi+pad,y=a=>270-(a-min)/(max-min)*238;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ let s='<g fill="#526b76" font-size="12"><text x="8" y="18">Ω</text>';
+ for(let j=0;j<=5;j++){let a=min+(max-min)*j/5;s+='<path stroke="#dee8ea" d="M49 '+y(a)+'H'+(W-21)+'"/><text x="42" text-anchor="end" y="'+(y(a)+4)+'">'+a.toFixed(1)+'</text>'}
+ const ticks=W<500?3:6;
+ for(let j=0;j<=ticks;j++)s+='<text text-anchor="middle" x="'+(49+j*(W-70)/ticks)+'" y="290">'+Number((l+j*(r-l)/ticks).toFixed(1))+'</text>';
+ s+='<text x="'+W/2+'" y="313" text-anchor="middle">頻率 (MHz)</text></g>';
+ series.forEach((a,t)=>s+='<polyline fill="none" stroke="'+colors[ids[t]]+'" stroke-width="1.45" points="'+a.map((h,j)=>x(j)+','+y(h)).join(' ')+'"/>');
+ svg.innerHTML=s+'<path id="cursor" stroke="#687a85" stroke-dasharray="3 3"/>';
+ function read(j){$('cursor').setAttribute('d','M'+x(j)+' 30V270');$('read').textContent=F[ix[j]].toFixed(5)+' MHz　'+ids.map((k,t)=>names[k]+' '+series[t][j].toFixed(3)+' Ω').join('　')}
+ svg.onpointermove=svg.onpointerdown=e=>{let px=(e.clientX-svg.getBoundingClientRect().left)*W/svg.clientWidth;read(Math.max(0,Math.min(ix.length-1,Math.round((px-49)/(W-70)*(r-l)*32))))};read(Math.floor(ix.length/2))
+}
+choose(mid);window.onresize=draw;
+</script></html>

@@ -1,0 +1,13 @@
+{
+  "objective": "regression",
+  "learning_rate": 0.1,
+  "feature_fraction": 0.1,
+  "num_leaves": 16,
+  "max_depth": 4,
+  "max_bin": 31,
+  "min_data_in_leaf": 8,
+  "num_threads": 4,
+  "force_col_wise": true,
+  "verbosity": -1,
+  "deterministic": true
+}

@@ -1,0 +1,13 @@
+{
+  "healthy": "healthy/v2_600_32sym",
+  "snr_db": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "split": "splits/healthy_v2.json"
+}
