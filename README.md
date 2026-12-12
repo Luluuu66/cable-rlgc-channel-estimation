@@ -1,8 +1,19 @@
 # 分層電纜建模、通道估計與阻抗反演
 
-本專案先用 MATLAB 模擬健康電纜，再用 Python 從有雜訊的通道頻率響應估計複數入口阻抗。比較不同特徵、模型與訊噪比的誤差，評估哪些資訊能幫助反演。
+本專案用 MATLAB 建立分層電纜的 RLGC 與傳輸線模型，透過 OFDM 導頻取得有雜訊的通道估計，再用 Python 從頻率響應反推複數入口阻抗。實驗比較 VMD、分頻段統計、PCA 與不同回歸模型，並評估它們在不同訊噪比下的誤差。
 
-[本機報告總覽](reports/html/index.html) · [實驗說明](experiments/README.md) · [重跑紀錄](docs/experiment_log/2026-12-12.md)
+[實驗說明](experiments/README.md) · [完整結果與重跑紀錄](docs/experiment_log/2026-12-12.md)
+
+## 目前結果
+
+健康 v2 共模擬 300 個家族、600 筆樣本，每筆含 928 個頻點。訓練、驗證、測試分別為 420、90、90 筆，各訊噪比沿用同一組家族切分。下表為 0–30 dB 七種訊噪比混合訓練的部分測試結果，同一批測試電纜會在各訊噪比重複出現。
+
+| 模型與特徵 | 合併測試 RMSE（Ω） |
+| --- | ---: |
+| LS-SVM，複數通道與分頻段統計 | 2.7747 |
+| LS-SVM，複數通道、分頻段統計與幅值 PCA | 2.9023 |
+| XGBoost，複數通道 | 3.8952 |
+| LightGBM，複數通道 | 3.9173 |
 
 ## 從專案根目錄重跑
 
@@ -25,7 +36,9 @@ python -B -m unittest discover -s tests -v
 Start-Process reports/html/index.html
 ```
 
-只跑指定階段可用 `python -B scripts/run_all.py baseline ablation`。只從現有結果重建報告用 `python -B scripts/generate_reports.py`。本機另可用 `python -B tests/audit_migration.py` 比對重構前的封存檔。資料與報告由腳本產生，未隨 Git 提供。
+完整執行會在 `reports/html/index.html` 產生六份 HTML 報告的索引。Git 保留 [參考資料](datasets/reference) 和[回歸測試的參考指標](tests/reference_metrics.csv)。完整模擬資料、模型輸出與 HTML 報告會在本機重建。
+
+只跑指定階段可用 `python -B scripts/run_all.py baseline ablation`。已有結果時，可用 `python -B scripts/generate_reports.py` 重建報告。保有重構前封存檔的本機可另執行 `python -B tests/audit_migration.py` 比對。
 
 ## 目錄與分工
 
@@ -46,6 +59,6 @@ Start-Process reports/html/index.html
 
 ## 研究範圍
 
-健康 v2 共 300 個家族、600 筆觀測，每筆含 928 個頻點。按家族分成訓練 420、驗證 90、測試 90 筆，各訊噪比沿用相同切分。模型以模擬真值驗證，尚未校準實體電纜、整合完整串流同步或驗證老化辨識。
+目前已完成健康電纜模擬與阻抗反演比較。實體電纜量測校準、完整串流同步和老化辨識仍待驗證。
 
 並聯導納假設見[分層 G、C 計算](matlab/cable_parameters/GC_分層計算方式.md)，數值檢查見[分層模型驗證](matlab/ofdm/LAYERED_VALIDATION.md)。v2 半導電層的頻率相依材料設定參考 [Mugala 等人（2004）](https://doi.org/10.1109/TDEI.2004.1306725)。
