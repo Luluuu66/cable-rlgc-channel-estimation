@@ -7,7 +7,7 @@ from src.utils import paths
 from prepare import OUT, KEYS, np
 from sklearn.ensemble import RandomForestRegressor
 from prepare import ex
-import time
+import time, json
 
 rows = []
 for k in KEYS[1:]:
@@ -20,9 +20,9 @@ for k in KEYS[1:]:
     d = np.load(path)
     y = np.load(OUT / "targets.npz")["train"]
     f = RandomForestRegressor(
-        n_estimators=int(d["best"]),
+        n_estimators=int(d["best"][0]),
         random_state=paths.config("training")["seed"],
-        **paths.config("models/random_forest")
+        **json.loads(str(d["params"]))
     )
     f.fit(x[:2940], y)
     np.testing.assert_allclose(f.predict(x[2940:]), d["scores"], rtol=0, atol=1e-10)

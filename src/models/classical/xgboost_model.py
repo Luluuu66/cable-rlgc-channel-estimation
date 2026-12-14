@@ -1,21 +1,21 @@
-from src.utils.paths import config
 import numpy as np
-
-TRAIN = config("training")
-ROUNDS = TRAIN["rounds"]
 import xgboost as xgb
 
 
-def boost(x, y):
-    params = dict(config("models/xgboost"), seed=TRAIN["seed"])
-    ds = xgb.QuantileDMatrix(
-        x[: len(y)], label=y[:, 0], max_bin=params["max_bin"], nthread=params["nthread"]
-    )
-    query = xgb.DMatrix(x[len(y) :], nthread=params["nthread"])
-    preds = np.empty((len(ROUNDS), len(x) - len(y), y.shape[1]))
-    for j in range(y.shape[1]):
-        ds.set_label(np.ascontiguousarray(y[:, j]))
-        model = xgb.train(params, ds, num_boost_round=max(ROUNDS))
-        for i, n in enumerate(ROUNDS):
-            preds[i, :, j] = model.predict(query, iteration_range=(0, n))
-    return preds
+def boost(x, y, val, params, cfg):
+    """Reuse training bins across the independent PCA regressors in this worker."""
+    n = len(y)
+    opts = dict(max_bin=params["max_bin"], nthread=1)
+    train = xgb.QuantileDMatrix(x[:n], **opts)
+    valid = xgb.QuantileDMatrix(x[n:n+len(val)], ref=train, **opts)
+    query = xgb.DMatrix(x[n:], nthread=1)
+    for target, truth in zip(y.T, val.T):
+        train.set_label(np.ascontiguousarray(target))
+        valid.set_label(np.ascontiguousarray(truth))
+        history = {}
+        model = xgb.train(
+            params, train, num_boost_round=cfg["max_rounds"], evals=[(valid, "val")],
+            early_stopping_rounds=cfg["patience"], verbose_eval=False, evals_result=history,
+        )
+        best = model.best_iteration + 1
+        yield model.predict(query, iteration_range=(0, best)), best, history["val"]["rmse"]
