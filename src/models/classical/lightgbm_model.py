@@ -5,7 +5,7 @@ import lightgbm as lgb
 def boost(x, y, val, params, cfg):
     n = len(y)
     train = lgb.Dataset(x[:n], params=params, free_raw_data=False).construct()
-    valid = train.create_valid(x[n:n+len(val)]).construct()
+    valid = lgb.Dataset(x[n:n+len(val)], reference=train, params=params, free_raw_data=False).construct()
     for target, truth in zip(y.T, val.T):
         train.set_label(np.ascontiguousarray(target))
         valid.set_label(np.ascontiguousarray(truth))

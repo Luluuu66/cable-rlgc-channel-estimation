@@ -15,5 +15,6 @@
   "num_threads": 1,
   "force_col_wise": true,
   "verbosity": -1,
-  "deterministic": true
+  "deterministic": true,
+  "feature_pre_filter": false
 }

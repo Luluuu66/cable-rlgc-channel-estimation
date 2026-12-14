@@ -1,7 +1,7 @@
 {
   "seed": 42,
   "resamples": 10000,
-  "max_rounds": 1000,
+  "max_rounds": 2000,
   "patience": 50,
   "workers": 4,
   "forest_rounds": [
