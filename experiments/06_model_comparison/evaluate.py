@@ -46,14 +46,16 @@ def collect():
         for model in MODELS[:3]:
             with np.load(OUT / f"{model}_{key}.npz") as r:
                 np.testing.assert_array_equal(r["sample"], d["sample"])
-                j = np.argmin(r["val"])
-                assert r["best"] == r["rounds"][j]
+                search = json.loads(str(r["search"]))
+                j = int(np.argmin([v["rmse"] for v in search]))
+                assert j == r["selected"]
+                np.testing.assert_array_equal(r["best"], search[j]["rounds"])
                 restored = (r["scores"] * d["sd"]) @ b + d["mean"]
                 np.testing.assert_allclose(
                     np.sqrt(
                         ((restored[:630] - np.tile(d["val"], (7, 1))) ** 2).sum(1).mean() / 928
                     ),
-                    r["val"][j],
+                    search[j]["rmse"],
                 )
                 forecasts[model] = r["pred"]
                 np.testing.assert_allclose(
@@ -61,16 +63,16 @@ def collect():
                     np.concatenate([r["pred"].real, r["pred"].imag], axis=2).reshape(630, -1),
                     atol=1e-9,
                 )
-                for n, val in zip(r["rounds"], r["val"]):
-                    validation.append(
-                        dict(
-                            model=model,
-                            key=key,
-                            trees=int(n),
-                            rmse=float(val),
-                            selected=bool(n == r["best"]),
-                        )
-                    )
+                for i, item in enumerate(search):
+                    params = item["params"]
+                    rounds = item["rounds"]
+                    validation.append(dict(
+                        model=model, key=key, depth=params["max_depth"],
+                        rate=params.get("eta", params.get("learning_rate", "")),
+                        leaf=params.get("min_samples_leaf", ""),
+                        low=min(rounds), high=max(rounds), median=float(np.median(rounds)),
+                        rmse=item["rmse"], selected=i == j,
+                    ))
         for model, p in forecasts.items():
             assert p.shape == (7, 90, 928) and np.isfinite(p).all()
             e = abs(p - y[te])

@@ -3,13 +3,13 @@
 <style>
 *{box-sizing:border-box}body{margin:24px auto;width:min(1150px,94%);font:16px/1.7 "Segoe UI","Microsoft JhengHei",sans-serif;color:#193748;background:#eff3f4;font-variant-numeric:tabular-nums}section,header{margin:16px 0;border-radius:16px;background:white;padding:clamp(15px,3vw,32px)}h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(23px,3vw,34px);line-height:1.4}h2{font-size:21px}header{background:#10384c;color:white}header b{color:#88eed3}small{color:#476777;font-size:14px}input,select{padding:7px;border:1px solid #c5d6db;border-radius:8px;color:inherit;background:white;font:inherit;max-width:100%;margin:5px 0}summary,select{cursor:pointer}summary{font-weight:bold;color:#006c64}input{width:100%}#dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}#dict div,.box{background:#edf6f6;border-radius:10px;padding:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:15px}td,th{border-bottom:1px solid #dfebef;padding:8px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}th{color:#52717d;font-size:14px}.best{font-weight:bold;color:#006657;background:#def6ed}.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}svg{width:100%;display:block}details{margin:12px 0}a{color:#006c64}.tag{font-size:14px;letter-spacing:1px}#legend{display:flex;gap:16px;flex-wrap:wrap}header .line{border-top:1px solid #ffffff45;margin-top:18px;padding-top:16px}header .line div{flex:auto}header .line b{display:block;font-size:24px}@media(max-width:650px){td,th{padding:6px;font-size:13px}#legend{gap:7px;font-size:14px}header .line b{font-size:20px}}
 </style>
-<body><div class="line tag">電纜通道研究　/　03–04　·　健康 v2 <span>2026.12.12　·　探索性分析</span></div>
+<body><div class="line tag">電纜通道研究　/　03–04　·　健康 v2 <span>第二階段　·　探索性分析</span></div>
 <section id="terms"><h2>主成分分析與跨雜訊測試｜名詞速查</h2>
 <p><b>PCA（主成分分析）</b>找出訓練資料變化最大的方向，用少量數字摘要每條曲線。<b>H</b> 是估測的通道頻率響應，描述訊號通過電纜後的振幅與相位變化。</p>
 <p><b>SNR（訊噪比）</b>越高，雜訊相對越弱。<b>RMSE（均方根誤差）</b>把複數阻抗預測誤差的模長平方、平均後開根號，單位為歐姆（Ω），越小越好。</p>
 <details><summary>查詢其他名詞、公式及單位</summary><input id="search" type="search" aria-label="搜尋術語" placeholder="輸入 VMD、LS-SVM、核函數、標準化等"><div id="dict"><!--terms--></div></details></section>
 <header>10 組輸入　×　3 種訓練方式　×　7 個測試 SNR
-<h1>混合訓練搭配分頻段統計，合併 RMSE 最低，為 <b>2.7747 Ω</b></h1><p>七個測試 SNR 中，這個模型的誤差都低於 2.80 Ω。它比混合訓練的原始 H 加幅值 PCA 低 5.70%，比原始 H 加完整 VMD 低 16.21%。</p><p><b>如果只能用 20 dB 訓練，選擇就不同。</b> 此時原始 H 加幅值 PCA 的合併誤差最低。若最在意最差情況，原始 H 加實虛部 PCA 的最高誤差最小，為 3.9295 Ω。</p>
+<h1>主成分與混合 SNR 比較</h1><p>各強度獨立抽取雜訊。下表可切換訓練方式與特徵組合。</p>
 <div class="line" id="highlights"></div></header>
 <section><h2>01　同一組特徵，換訓練方式差多少？</h2>
 <p><b>混合</b>以七種雜訊等量訓練同一模型。<b>固定</b>只用 20 dB 訓練。<b>分別</b>在各 SNR 單獨訓練，測試時須選對應模型。三者都使用 RBF 核的 LS-SVM。</p>
@@ -33,8 +33,8 @@
 <p>在 20 dB 下，幅值 PCA 保留 99.34% 的輸入變異，但單獨預測的 RMSE 為 5.3283 Ω，與 H 合用後才降到 3.1270 Ω。可見保留輸入變異並不保證能準確預測阻抗。</p>
 <details><summary>查看 20 dB 的 PCA 試驗及所有調參結果</summary><label>訓練條件　<select id="train"></select></label><div class="scroll"><table><thead><tr><th>輸入</th><th>核寬 σ</th><th>正則化 λ</th><th>驗證 RMSE (Ω)</th><th>測試 RMSE (Ω)</th></tr></thead><tbody id="params"></tbody></table></div></details></section>
 <section><h2>05　如何解讀這次比較？</h2>
-<p>同樣採用 E 組，混合模型比固定 20 dB 的合併誤差低 24.26%，45 個家族有 44 個改善。與各自訓練相比，合併誤差低 9.17%，有 42 個家族改善。</p><p>比較混合訓練的前兩名，E 組比原始 H 加幅值 PCA 的合併誤差低 5.70%，配對重抽的 95% 區間為 3.24%～8.49%，37 個家族改善。若要選一套模型延續研究，優先保留 E 組，並保留幅值 PCA 作對照。</p>
-<p>每個 SNR 均有 420 筆訓練、90 筆驗證、90 筆測試。混合組共 2,940 筆訓練觀測，但只有 210 個訓練家族。各 SNR 使用相同的電纜、負載和雜訊種子，只有雜訊強度改變。即使分別比較也沿用同一組 45 個測試家族。</p>
+<p>請同時檢視合併 RMSE 和各 SNR 結果，並以家族配對區間判讀差異。</p>
+<p>每個 SNR 均有 420 筆訓練、90 筆驗證、90 筆測試。混合組共 2,940 筆訓練觀測，但只有 210 個訓練家族。各 SNR 使用相同的電纜和負載，分別抽取雜訊。即使分別比較也沿用同一組 45 個測試家族。</p>
 <p>每組只用訓練資料估計平均、尺度與 PCA 方向。PCA 先中心化，再將八個分數逐欄標準化。H 與增補特徵區塊等權。一次訓練搜尋 77 組參數，以驗證 RMSE 選擇，混合組合併七種驗證誤差。固定 20 dB 直接沿用 20 dB 模型，共 80 次選參、6,160 個候選。λ 最小為 10⁻⁶，σ 最小為 0.125，僅代表網格內結果。</p>
 <p>本實驗只涵蓋健康電纜、理想 OFDM、32 符號與加性白高斯雜訊。測試家族已用於前期探索，沒有測過七種強度以外的 SNR、突發雜訊、老化或實體量測。合併資料增加訓練觀測數，無法單獨歸因於 SNR 多樣性。</p><a href="#terms">回到名詞解釋 ↑</a></section>
 <script>

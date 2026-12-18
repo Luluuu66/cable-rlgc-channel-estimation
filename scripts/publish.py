@@ -21,7 +21,12 @@ ITEMS = [
 def publish():
     for name in ["html", "figures", "tables"]:
         (REPORTS / name).mkdir(parents=True, exist_ok=True)
-    items = []
+    if __package__:
+        from .phase2_report import report
+    else:
+        from phase2_report import report
+    report()
+    items = ['<a href="phase2.html"><small>第二階段</small><h2>獨立雜訊與樹模型調參</h2>查看前後差異、模型選參和實際阻抗預測曲線。</a>']
     for stage, title, page, desc in ITEMS:
         filename = page + ".html"
         assert (REPORTS / "html" / filename).is_file()

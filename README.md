@@ -2,18 +2,20 @@
 
 本專案用 MATLAB 建立分層電纜的 RLGC 與傳輸線模型，透過 OFDM 導頻取得有雜訊的通道估計，再用 Python 從頻率響應反推複數入口阻抗。實驗比較 VMD、分頻段統計、PCA 與不同回歸模型，並評估它們在不同訊噪比下的誤差。
 
-[實驗說明](experiments/README.md) · [完整結果與重跑紀錄](docs/experiment_log/2026-12-12.md)
+[實驗說明](experiments/README.md) · [前版結果與重跑紀錄](docs/experiment_log/2026-12-12.md)
 
 ## 目前結果
+
+[第二階段重跑報告快照](docs/experiment_log/phase2.html)可下載後離線開啟。完整流程會產生本機報告 `reports/html/phase2.html`，含實際測試曲線、舊版與新版比較、驗證集選參及雜訊檢查。可單獨執行 `python -B scripts/phase2_report.py` 從重跑產物重建。圖檔存於 `reports/figures/phase2`。
 
 健康 v2 共模擬 300 個家族、600 筆樣本，每筆含 928 個頻點。訓練、驗證、測試分別為 420、90、90 筆，各訊噪比沿用同一組家族切分。下表為 0–30 dB 七種訊噪比混合訓練的部分測試結果，同一批測試電纜會在各訊噪比重複出現。
 
 | 模型與特徵 | 合併測試 RMSE（Ω） |
 | --- | ---: |
-| LS-SVM，複數通道與分頻段統計 | 2.7747 |
-| LS-SVM，複數通道、分頻段統計與幅值 PCA | 2.9023 |
-| XGBoost，複數通道 | 3.8952 |
-| LightGBM，複數通道 | 3.9173 |
+| LS-SVM，複數通道與分頻段統計 | 2.6984 |
+| LS-SVM，複數通道、分頻段統計與幅值 PCA | 2.7424 |
+| XGBoost，複數通道 | 3.7634 |
+| LightGBM，複數通道 | 3.7667 |
 
 ## 從專案根目錄重跑
 

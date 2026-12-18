@@ -3,14 +3,14 @@
 <style>
 *{box-sizing:border-box}body{margin:24px auto;width:min(1100px,94%);font:16px/1.7 "Segoe UI","Microsoft JhengHei",sans-serif;color:#193748;background:#f0f4f5;font-variant-numeric:tabular-nums}section,header{margin:16px 0;border-radius:16px;background:white;padding:clamp(16px,3vw,32px)}h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(23px,3vw,34px);line-height:1.4}h2{font-size:21px}header{background:#123549;color:white}header b{color:#83ebd4}small{color:#4e6977;font-size:14px}input,select,button{padding:8px;border:1px solid #c5d6db;border-radius:8px;color:inherit;background:white;font:inherit;max-width:100%;margin:5px 0}summary,select,button{cursor:pointer}summary{font-weight:bold;color:#006c64}button[aria-pressed=true]{background:#116c66;color:white}input{width:100%}#dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}#dict div,#hint{background:#edf6f6;border-radius:10px;padding:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:15px}td,th{border-bottom:1px solid #e3ebef;padding:8px}td:first-child,th:first-child{text-align:left}th{color:#57707f;font-size:14px}.win{font-weight:bold;color:#006657;background:#e6f7f0}svg{width:100%;display:block}#legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}#hint{margin-bottom:12px;font-size:15px}a{color:#006c64}details{margin-top:12px}@media(max-width:600px){td,th{padding:6px}button{font-size:14px}#legend{gap:6px}}
 </style>
-<body>電纜通道研究　/　03　·　健康 v2　·　2026.12.12
+<body>電纜通道研究　/　03　·　健康 v2　·　第二階段
 <section id="terms"><h2>跨訊噪比實驗｜專有名詞速查</h2>
 <p><b>SNR（訊噪比）</b>是訊號功率與雜訊功率的比值，以分貝 dB 表示。0 dB 代表兩者相等，20 dB 代表訊號功率是雜訊的 100 倍。</p>
 <p><b>RMSE（均方根誤差）</b>將預測與模擬真值的複數差取模長、平方、平均，再開根號。單位是歐姆（Ω），越低越好。<b>降幅</b> =（對照誤差 − 候選誤差）÷ 對照誤差 × 100%。</p>
 <p><b>A</b> 使用估測的通道響應 H。<b>D</b> 加入 VMD（變分模態分解）的四個峰峰值與四個中心頻率。<b>E</b> 加入四個頻段各自的平均值與標準差。三組都用 LS-SVM（最小平方支持向量機）預測阻抗。</p>
 <details><summary>查詢其他名詞與公式</summary><input id="search" type="search" placeholder="搜尋，例如核函數、訓練集、殘差" aria-label="查詢名詞"><div id="dict"><!--terms--></div></details></section>
 <header>七種接收訊噪比　/　兩種訓練方式　/　探索性模擬
-<h1>各自訓練時，分頻段統計在 <b>7 個訊噪比</b> 都最準</h1><p>與 VMD 相比，分頻段統計的測試 RMSE 降低 14.18%～22.54%。在最強雜訊 0 dB 下，分頻段統計為 3.4393 Ω，VMD 為 4.1240 Ω，原始通道為 4.0222 Ω。本輪未觀察到 VMD 在低 SNR 反超統計特徵。</p><p><b>固定 20 dB 訓練時要留意 0 dB。</b> 此時原始通道以 4.0115 Ω 領先，分頻段統計升至 6.0216 Ω，VMD 升至 6.1509 Ω。5 dB 時分頻段統計比原始通道低 3.30%，但降幅區間跨零（−4.64% 至 10.14%）。</p></header>
+<h1>獨立雜訊下的通道特徵比較</h1><p>切換固定與各自訓練，比較原始通道、VMD 和分頻段統計。</p></header>
 <section><h2>01　雜訊強度如何影響預測？</h2>
 <div class="line"><div><button id="matched">各 SNR 分別訓練</button> <button id="fixed20">固定 20 dB 訓練</button></div><select id="metric" aria-label="誤差指標"><option value="rmse_ohm">RMSE (Ω)</option><option value="mae_ohm">MAE (Ω)</option><option value="nmse_db">NMSE (dB)</option></select></div>
 <p id="desc"></p><div id="legend"></div><svg id="plot" role="img" aria-label="三組模型在七種訊噪比的測試誤差"></svg>
@@ -19,8 +19,8 @@
 <section><h2>02　比較同一批測試家族</h2><select id="pair" aria-label="對照和候選"><option value="DE">對照 D → 候選 E</option><option value="AD">對照 A → 候選 D</option><option value="AE">對照 A → 候選 E</option></select>
 <p id="compare"></p><div class="scroll"><table><thead><tr><th>SNR (dB)</th><th>RMSE 降幅</th><th>95% 區間</th><th>勝出家族</th></tr></thead><tbody id="pairs"></tbody></table></div>
 <small>降幅為負代表候選模型退步。對 45 個家族配對重抽 10,000 次。區間只反映固定模型下的家族抽樣變異，未校正多重比較，不能當作獨立驗證。</small></section>
-<section><h2>03　為何要分開看兩種訓練方式？</h2><p>分別訓練回答「已知環境且有對應訓練資料時，哪組最準」。固定訓練回答「只學過 20 dB 的模型，換了環境還能不能用」。在 0 dB 下，換成對應資料訓練後，E 組從 6.0216 Ω 降到 3.4393 Ω。</p><p>一個線索是核相似度。對每筆測試資料找出與訓練集最相似的樣本，再取 90 筆的中位數。高斯核越接近 1 表示特徵越相似。0 dB 測試時，D 組固定訓練的中位數約為 2.95 × 10⁻¹⁶，分別訓練時為 0.741。這顯示固定模型在特徵空間中很難找到相近樣本，尚不能單憑此數值確定誤差增加的原因。</p></section><section><h2>04　資料品質與實驗設定</h2>
-<p>600 筆健康電纜分為 300 個家族，每個家族同長度、兩個負載。訓練 420 筆、驗證 90 筆、測試 90 筆。每筆沿用同一個雜訊種子，七種強度共用電纜、導頻及雜訊波形，只有雜訊振幅改變。4,200 筆觀測來自同一批 600 個條件。</p>
+<section><h2>03　為何要分開看兩種訓練方式？</h2><p>分別訓練回答「已知環境且有對應訓練資料時，哪組最準」。固定訓練回答「只學過 20 dB 的模型，換了環境還能不能用」。</p></section><section><h2>04　資料品質與實驗設定</h2>
+<p>600 筆健康電纜分為 300 個家族，每個家族同長度、兩個負載。訓練 420 筆、驗證 90 筆、測試 90 筆。電纜和導頻不變，七種強度各自抽取雜訊。4,200 筆觀測來自同一批 600 個條件。</p>
 <div class="scroll"><table><thead><tr><th>目標 dB</th><th>模擬接收 dB 範圍</th><th>VMD 收斂</th><th>迭代中位 / 最大</th><th>殘差比中位</th></tr></thead><tbody id="diag"></tbody></table></div>
 <p>20 dB 重播通道後沿用原 VMD 特徵，其他條件重新分解。四模態、懲罰因子 1000、乘子更新率 0.0001、上限 2000 次。殘差比表示模態沒有涵蓋的曲線成分，無法直接推算去噪效果。</p>
 <details><summary>訓練方式與選定參數</summary>

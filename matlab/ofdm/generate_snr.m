@@ -21,18 +21,23 @@ sample_id=s.sample_id;
 freq_hz=obs.freq_hz;
 rows=obs.bin_zero_based-63;
 assert(isequal(sample_id,obs.sample_id,labels.sample_id));
+grid=0:5:30;
+assert(all(ismember(levels,grid)));
+seeds=double(s.noise_seed)+1000*((grid-20)/5);
+assert(numel(unique(seeds))==numel(seeds));
 for snr=levels
+    noise_seed=seeds(:,grid==snr);
+    H_reference=complex(zeros(size(obs.H_est)));
     H=complex(zeros(size(obs.H_est)));
     features=zeros(height(s),8); diagV=zeros(height(s),3); measured=zeros(height(s),1);
     for i=1:height(s)
         channel=layered_channel_model(params,s.length_m(i),s.load_ohm(i));
         cfg.seed=s.pilot_seed(i);
-        [result,t]=simulate_ofdm_case(channel,cfg,snr,s.noise_seed(i));
+        [result,t]=simulate_ofdm_case(channel,cfg,snr,noise_seed(i));
         assert(isequal(t.freqHz(rows),freq_hz) && max(abs(channel.Zinput_ohm(rows)-labels.Z_in(:,i)))<1e-9);
         measured(i)=result.metrics.measured_time_snr_db;
         H(:,i)=t.Hhat_mean(rows);
-        expected=t.Htrue(rows)+(obs.H_est(:,i)-t.Htrue(rows))*10^((20-snr)/20);
-        assert(max(abs(expected-H(:,i)))<1e-11);
+        H_reference(:,i)=t.Htrue(rows);
         if snr==20
             features(i,:)=ref.features(i,:); diagV(i,:)=ref.diagnostics(i,:);
         else
@@ -46,7 +51,8 @@ for snr=levels
     end
     if snr==20, assert(max(abs(H-obs.H_est),[],'all')<1e-12); end
     assert(all(isfinite(features),'all') && max(abs(measured-snr))<0.1);
-    save(fullfile(out,sprintf('data_%02d.mat',snr)),'snr','sample_id','freq_hz','H','features','diagV','measured','settings','-v7');
+    save(fullfile(out,sprintf('data_%02d.mat',snr)),'snr','sample_id','freq_hz','H','features','diagV','measured','settings','noise_seed','-v7');
+    if snr==20, save(fullfile(out,'noise_audit.mat'),'H_reference','-v7'); end
     fprintf('%d dB, converged %d/600\n',snr,nnz(diagV(:,1)==1));
 end
 end

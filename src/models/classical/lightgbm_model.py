@@ -1,22 +1,19 @@
-from src.utils.paths import config
 import numpy as np
-
-TRAIN = config("training")
-ROUNDS = TRAIN["rounds"]
 import lightgbm as lgb
 
 
-def boost(x, y):
-    params = dict(config("models/lightgbm"), seed=TRAIN["seed"])
-    test = x[len(y) :]
-    ds = lgb.Dataset(
-        x[: len(y)], label=np.ascontiguousarray(y[:, 0]), params=params, free_raw_data=False
-    )
-    ds.construct()
-    preds = np.empty((len(ROUNDS), len(test), y.shape[1]))
-    for j in range(y.shape[1]):
-        ds.set_label(np.ascontiguousarray(y[:, j]))
-        model = lgb.train(params, ds, num_boost_round=max(ROUNDS))
-        for i, n in enumerate(ROUNDS):
-            preds[i, :, j] = model.predict(test, num_iteration=n, num_threads=params["num_threads"])
-    return preds
+def boost(x, y, val, params, cfg):
+    n = len(y)
+    train = lgb.Dataset(x[:n], params=params, free_raw_data=False).construct()
+    valid = lgb.Dataset(x[n:n+len(val)], reference=train, params=params, free_raw_data=False).construct()
+    for target, truth in zip(y.T, val.T):
+        train.set_label(np.ascontiguousarray(target))
+        valid.set_label(np.ascontiguousarray(truth))
+        history = {}
+        model = lgb.train(
+            dict(params, metric="rmse"), train, num_boost_round=cfg["max_rounds"],
+            valid_sets=[valid], valid_names=["val"],
+            callbacks=[lgb.early_stopping(cfg["patience"], verbose=False),
+                       lgb.record_evaluation(history)],
+        )
+        yield model.predict(x[n:], num_threads=1), model.best_iteration, history["val"]["rmse"]

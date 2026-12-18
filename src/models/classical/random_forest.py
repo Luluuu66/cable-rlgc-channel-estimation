@@ -1,18 +1,14 @@
-from src.utils.paths import config
 import numpy as np
-
-TRAIN = config("training")
-ROUNDS = TRAIN["rounds"]
 from sklearn.ensemble import RandomForestRegressor
 
 
-def forest(x, y):
-    rf = RandomForestRegressor(
-        random_state=TRAIN["seed"], warm_start=True, **config("models/random_forest")
-    )
-    predictions = []
-    for n in ROUNDS:
+def forest(x, y, params, cfg):
+    rf = RandomForestRegressor(random_state=cfg["seed"], warm_start=True, **params)
+    total = np.zeros((len(x)-len(y), y.shape[1]))
+    for n in cfg["forest_rounds"]:
+        start = len(getattr(rf, "estimators_", []))
         rf.set_params(n_estimators=n)
-        rf.fit(x[: len(y)], y)
-        predictions.append(rf.predict(x[len(y) :]))
-    return np.array(predictions)
+        rf.fit(x[:len(y)], y)
+        for tree in rf.estimators_[start:]:
+            total += tree.predict(x[len(y):])
+        yield total / n, [n], []
