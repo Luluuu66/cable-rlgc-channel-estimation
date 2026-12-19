@@ -6,6 +6,8 @@
 
 ## 目前結果
 
+本機[實驗結果圖集](reports/figures/實驗結果圖/index.html)隨報告發布更新。已有實驗 01–06 輸出時，可單獨執行 `python -B scripts/plot_results.py` 重建 PNG 與 SVG。舊環境若缺少 Matplotlib，請先執行 `python -m pip install "matplotlib>=3.5"`。繪圖使用微軟正黑體或 Noto Sans CJK TC。
+
 健康 v2 共模擬 300 個家族、600 筆樣本，每筆含 928 個頻點。訓練、驗證、測試分別為 420、90、90 筆，各訊噪比沿用同一組家族切分。下表為 0–30 dB 七種訊噪比混合訓練的部分測試結果，同一批測試電纜會在各訊噪比重複出現。
 
 | 模型與特徵 | 合併測試 RMSE（Ω） |

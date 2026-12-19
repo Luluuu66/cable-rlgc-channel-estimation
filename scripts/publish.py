@@ -19,6 +19,11 @@ ITEMS = [
 
 
 def publish():
+    if __package__:
+        from .plot_results import generate
+    else:
+        from plot_results import generate
+    generate()
     for name in ["html", "figures", "tables"]:
         (REPORTS / name).mkdir(parents=True, exist_ok=True)
     items = []
@@ -46,7 +51,7 @@ def publish():
     <article>健康電纜 v2　/　理想 OFDM 模擬<h1>電纜阻抗反演實驗報告</h1>
     訊噪比（SNR）描述訊號功率和雜訊功率的比值。均方根誤差（RMSE）越小越準。<br>
     混合訓練的 LS-SVM（最小平方支持向量機）使用通道響應與分頻段統計，合併 RMSE 為 <b>VALUE Ω</b>。</article>
-    <main>CARDS</main>600 筆模擬條件，依電纜家族分割。以下結論限於探索性模擬，尚未進行實體量測及老化辨識。</html>"""
+    <main><a href="../figures/實驗結果圖/index.html"><small>01 – 06</small><h2>實驗結果圖</h2>查看阻抗頻率響應、預測誤差和測試集統計，下載 PNG 或 SVG。</a>CARDS</main>600 筆模擬條件，依電纜家族分割。以下結論限於探索性模擬，尚未進行實體量測及老化辨識。</html>"""
     (REPORTS / "html/index.html").write_text(
         page.replace("VALUE", format(float(e["pooled"]), ".4f"))
         .replace("CARDS", "".join(items))
