@@ -30,12 +30,7 @@ def main():
     grid, selected = [], {}
     for key, x in xs.items():
         print("tuning", key, flush=True)
-        for width in base.WIDTHS:
-            k = base.kernel(x, tr, tr, width)
-            q = base.kernel(x, tr, va, width)
-            for lam in base.LAMBDAS:
-                pred = base.predict(k, q, y[tr], lam)
-                grid.append(dict(model=key, width=width, lam=lam, **base.metrics(y[va], pred)))
+        grid.extend(dict(model=key, **r) for r in base.validation_grid(x, y, tr, va))
         selected[key] = min((r for r in grid if r["model"] == key), key=lambda r: r["rmse_ohm"])
     save("validation_grid.csv", grid)
     summary, samples = [], []

@@ -3,6 +3,14 @@
 /references/
 /demos/
 /organization_log.json
+# Local handoff notes, editor settings, applications and slide decks.
+/egosheet.md
+/.vscode/
+/reports/proposal/
+/reports/presentations/*
+!/reports/presentations/.gitkeep
+/XLPE_v2_Bessel_RK4_完整比較/*.docx
+~$*
 /docs/*
 !/docs/串聯阻抗雙方法比較_設定.md
 **/runtime_prefs/

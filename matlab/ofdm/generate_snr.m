@@ -1,17 +1,20 @@
 function generate_snr(levels)
+% GENERATE_SNR Recreate independent noise streams for the original 600 samples.
 if nargin==0, levels=[20 0 5 10 15 25 30]; end
 root=fileparts(mfilename('fullpath'));
 p=fileparts(root);
 old=path; state=rng;
 restore=onCleanup(@() path(old)); reset=onCleanup(@() rng(state));
 src=fullfile(p,'ofdm');
-addpath(src,fullfile(p,'cable_parameters'),fullfile(p,'channel_model'));
+addpath(src,fullfile(p,'cable_parameters'),fullfile(p,'channel_model'),fullfile(p,'vmd'));
 d=fullfile(p,'..','datasets','healthy','v2_600_32sym');
 s=readtable(fullfile(d,'samples.csv'));
 obs=load(fullfile(d,'observations.mat'));
 labels=load(fullfile(d,'labels.mat'));
 ref=load(fullfile(p,'..','datasets','processed','vmd.mat'));
 settings=ref.settings;
+assert(isequal(ref.obs.sample_id,obs.sample_id) && isequal(ref.obs.H_est_db,obs.H_est_db), ...
+    'vmd:StaleInput','The 20 dB features do not match the current observations.');
 opts=namedargs2cell(settings);
 out=fullfile(root,'..','..','datasets','processed','snr');
 if ~isfolder(out), mkdir(out); end
@@ -22,10 +25,10 @@ freq_hz=obs.freq_hz;
 rows=obs.bin_zero_based-63;
 assert(isequal(sample_id,obs.sample_id,labels.sample_id));
 grid=0:5:30;
-assert(all(ismember(levels,grid)));
+assert(isvector(levels) && all(ismember(levels,grid)) && numel(unique(levels))==numel(levels));
 seeds=double(s.noise_seed)+1000*((grid-20)/5);
 assert(numel(unique(seeds))==numel(seeds));
-for snr=levels
+for snr=levels(:).'
     noise_seed=seeds(:,grid==snr);
     H_reference=complex(zeros(size(obs.H_est)));
     H=complex(zeros(size(obs.H_est)));
@@ -42,15 +45,11 @@ for snr=levels
             features(i,:)=ref.features(i,:); diagV(i,:)=ref.diagnostics(i,:);
         else
             x=20*log10(max(abs(H(:,i)),1e-12));
-            [u,r,info]=vmd(x,opts{:});
-            [f,idx]=sort(info.CentralFrequencies(:)');
-            features(i,:)=[max(u(:,idx))-min(u(:,idx)),f];
-            diagV(i,:)=[info.ExitFlag,info.NumIterations,norm(r)/norm(x)];
-            assert(norm(x-sum(u,2)-r)<1e-10*norm(x));
+            [features(i,:),diagV(i,:)]=vmd_features(x,opts);
         end
     end
     if snr==20, assert(max(abs(H-obs.H_est),[],'all')<1e-12); end
-    assert(all(isfinite(features),'all') && max(abs(measured-snr))<0.1);
+    assert(all(isfinite(features),'all') && all(diagV(:,1)==1) && max(abs(measured-snr))<0.1);
     save(fullfile(out,sprintf('data_%02d.mat',snr)),'snr','sample_id','freq_hz','H','features','diagV','measured','settings','noise_seed','-v7');
     if snr==20, save(fullfile(out,'noise_audit.mat'),'H_reference','-v7'); end
     fprintf('%d dB, converged %d/600\n',snr,nnz(diagV(:,1)==1));

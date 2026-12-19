@@ -9,6 +9,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 from src.training import mixed as ex
+from src.features.statistical import band_stats
 
 OUT = paths.result("06_model_comparison")
 OUT.mkdir(exist_ok=True)
@@ -22,17 +23,12 @@ def prepare():
     order = np.r_[t, ids(va), ids(te)]
     assert len(np.unique(order)) == 4200
     norm = lambda z: ex.base.normalize(z, t)
-    b = db.reshape(4200, 4, 232)
     z = db - db[t].mean(0)
     _, _, axes = np.linalg.svd(z[t], full_matrices=False)
-    aux = [
-        v,
-        np.c_[b.mean(2), b.std(2)],
-        z @ axes[: paths.config("features")["input_components"]].T,
-    ]
+    aux = {"D": v, "E": band_stats(db), "H_db": z @ axes[: paths.config("features")["input_components"]].T}
     raw = norm(h)
-    for i, k in enumerate(KEYS):
-        x = raw if not i else np.c_[raw, norm(aux[i - 1])] / np.sqrt(2)
+    for k in KEYS:
+        x = raw if k == "A" else np.c_[raw, norm(aux[k])] / np.sqrt(2)
         np.save(OUT / (k + ".npy"), np.ascontiguousarray(x[order], dtype="f"))
     Y = np.c_[y.real, y.imag]
     mean = Y[tr].mean(0)

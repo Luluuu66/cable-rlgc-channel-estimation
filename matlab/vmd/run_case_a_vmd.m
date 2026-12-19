@@ -1,5 +1,5 @@
 % Reproduce the healthy layered_v2 case A VMD pilot using saved LS estimates.
-% Run from any folder. Outputs are written to results_case_a next to this file.
+% Run from any folder. Outputs are written to results/matlab/vmd.
 
 scriptDir = fileparts(mfilename('fullpath'));
 sourceMat = fullfile(scriptDir,'..','..','results','matlab','ofdm', ...
@@ -46,6 +46,7 @@ fullGrid = decomposeCase("full_grid_A_32", t.freqHz, t.k, t.Hhat_mean, ...
 % The plan uses even bins 64 through 1918 and eight complex LS estimates.
 % Four disjoint groups from the same recording probe sensitivity to symbol noise.
 plannedRows = 1:2:(numel(t.k) - 1);
+planGrid = repmat(fullGrid,1,4);
 for block = 1:4
     symbols = (block - 1) * 8 + (1:8);
     estimate = mean(t.Hhat_each(plannedRows, symbols), 2);
@@ -93,7 +94,7 @@ function result = decomposeCase(id, frequencyHz, pilotBins, estimate, symbols, .
     started = tic;
     [modes, residual, info] = vmd(gDb, options{:});
     elapsedSeconds = toc(started);
-    [centers, order] = sort(info.CentralFrequencies(:)');
+    [centers, order] = sort(reshape(info.CentralFrequencies,1,[]));
     modes = modes(:, order);
     features = [max(modes, [], 1) - min(modes, [], 1), centers];
     scale = max(norm(gDb), magnitudeFloor);
@@ -105,7 +106,7 @@ function result = decomposeCase(id, frequencyHz, pilotBins, estimate, symbols, .
         'Invalid modes, features, or reconstruction for %s.', id);
 
     [repeatModes, ~, repeatInfo] = vmd(gDb, options{:});
-    [repeatCenters, repeatOrder] = sort(repeatInfo.CentralFrequencies(:)');
+    [repeatCenters, repeatOrder] = sort(reshape(repeatInfo.CentralFrequencies,1,[]));
     repeatModes = repeatModes(:, repeatOrder);
     repeatPeaks = max(repeatModes, [], 1) - min(repeatModes, [], 1);
     repeatPeakDifferenceDb = max(abs(features(1:4) - repeatPeaks));

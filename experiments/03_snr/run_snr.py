@@ -8,11 +8,10 @@ import csv
 import numpy as np
 from scipy.io import loadmat
 from scipy.spatial.distance import cdist
-from scipy.linalg import solve
 
 ROOT = Path(__file__).resolve().parent
 from src.training import regression as base
-from src.features.statistical import designs
+from src.features.statistical import designs, band_stats
 
 OUT = paths.result("03_snr")
 LEVELS = [20, 0, 5, 10, 15, 25, 30]
@@ -28,8 +27,7 @@ def write(name, rows):
 
 def blocks(h, v):
     db = 20 * np.log10(np.maximum(abs(h), 1e-12))
-    b = db.reshape(len(h), 4, 232)
-    return [np.c_[h.real, h.imag], v, np.c_[b.mean(2), b.std(2)]]
+    return [np.c_[h.real, h.imag], v, band_stats(db)]
 
 
 def transform(parts, ref, tr):
@@ -88,15 +86,7 @@ def main():
         saved = {}
         for key in KEYS:
             x = xs[key]
-            cand = []
-            for w in base.WIDTHS:
-                k = rbf(x[tr], x[tr], w)
-                q = rbf(x[va], x[tr], w)
-                for lam in base.LAMBDAS:
-                    p = base.predict(k, q, y[tr], lam)
-                    cand.append(
-                        dict(snr=snr, model=key, width=w, lam=lam, **base.metrics(y[va], p))
-                    )
+            cand = [dict(snr=snr, model=key, **r) for r in base.validation_grid(x, y, tr, va)]
             grid.extend(cand)
             best = min(cand, key=lambda r: r["rmse_ohm"])
             w, lam = best["width"], best["lam"]

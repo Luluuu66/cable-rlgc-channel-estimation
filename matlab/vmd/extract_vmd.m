@@ -13,13 +13,9 @@ n = numel(obs.sample_id);
 features = zeros(n,8);
 diagnostics = zeros(n,3);
 for k = 1:n
-    x = obs.H_est_db(:,k);
-    [u,r,info] = vmd(x,opts{:});
-    [freq,idx] = sort(info.CentralFrequencies(:)');
-    features(k,:) = [max(u(:,idx))-min(u(:,idx)),freq];
-    diagnostics(k,:) = [info.ExitFlag,info.NumIterations,norm(r)/norm(x)];
-    assert(norm(x-sum(u,2)-r) <= 1e-10*norm(x) && all(isfinite(features(k,:))));
+    [features(k,:),diagnostics(k,:)] = vmd_features(obs.H_est_db(:,k),opts);
 end
+assert(all(diagnostics(:,1)==1),'vmd:Nonconvergence','Check VMD before publishing.');
 fprintf('Converged %d/%d, median iterations %.1f\n',nnz(diagnostics(:,1)==1),n,median(diagnostics(:,2)));
 save(fullfile(out,'vmd.mat'),'obs','features','diagnostics','settings','-v7');
 end

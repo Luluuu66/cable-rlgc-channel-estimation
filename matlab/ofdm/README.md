@@ -2,6 +2,8 @@
 
 `run_rlgc_ofdm_ls.m` 負責四組實驗、OFDM 收發、加雜訊、LS 估計、誤差分析、繪圖與存檔。分層模式使用 `../channel_model/layered_channel_model.m`，教學模式使用 `../channel_model/plc_channel_demo.m`。
 
+**重現健康 v2 請明確指定 `run_rlgc_ofdm_ls("",false,"layered_v2")`。** 它讀取 `health_v1_v2/v2_rlgc.csv` 的 46,401 點掃頻，按頻率精確選取 1,857 個正頻導頻，寫入 `results_layered_v2`。下方無參數範例使用 `layered` 與 `rlgc_parameters.csv`，兩者導頻數相同，材料設定須另外核對。[健康 v2 的 928 點資料](../../README.md#健康-v2-的三組頻點)由回歸程式另行匯出。
+
 在 MATLAB 開啟本資料夾：
 
 ```matlab

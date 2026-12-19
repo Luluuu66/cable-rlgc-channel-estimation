@@ -1,6 +1,7 @@
 import csv, json
 import numpy as np
 from scipy.io import loadmat
+from src.data.frequency import check_metadata, check_observation_grid
 from src.utils.paths import HEALTHY as DATA, PROCESSED, SPLIT
 
 
@@ -10,8 +11,11 @@ def check(ok, msg):
 
 
 def load():
-    check(json.loads((DATA / "validation.json").read_text())["all_checks_pass"], "data validation")
+    meta = json.loads((DATA / "validation.json").read_text(encoding="utf8"))
+    check(meta["all_checks_pass"], "data validation")
+    check_metadata(meta)
     a, b = [loadmat(DATA / (name + ".mat"), squeeze_me=True) for name in ("observations", "labels")]
+    check_observation_grid(a)
     for key in ("sample_id", "condition_id", "family_id", "freq_hz", "bin_zero_based"):
         check(np.array_equal(a[key], b[key]), key)
     with (DATA / "samples.csv").open(encoding="utf-8-sig") as f:
@@ -40,6 +44,7 @@ def load():
         "spectra",
     )
     v = loadmat(PROCESSED / "vmd.mat", squeeze_me=True, struct_as_record=False)
+    check(v["settings"].NumIMFs == 4, "healthy v2 expects 4 VMD modes")
     check(
         np.array_equal(v["obs"].sample_id, a["sample_id"])
         and np.array_equal(v["obs"].H_est_db, a["H_est_db"]),

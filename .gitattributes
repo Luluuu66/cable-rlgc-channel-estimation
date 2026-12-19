@@ -1,0 +1,22 @@
+# Preserve the original byte sequences in the experiment 14 lock file.
+/experiments/14_fair_comparison/*.py -text
+/results/14_fair_comparison/lock.json -text
+/results/14_fair_comparison/report_at_lock.py.txt -text
+/docs/experiment_log/fair3600_plan.md text eol=lf
+
+# The phase and blend protocols verify SHA-256 on checked-out files.
+/experiments/phase_transfer/*.py text eol=lf
+/experiments/phase_transfer/protocol.md text eol=lf
+/experiments/channel_blend/*.py text eol=lf
+/experiments/channel_blend/protocol.md text eol=lf
+/datasets/reference/01_cable_parameters/results/health_v1_v2/v2_rlgc.csv text eol=crlf
+/configs/models/lssvm.yaml text eol=crlf
+/src/features/statistical.py text eol=crlf
+/src/data/preprocessing.py text eol=crlf
+/src/models/classical/lssvm.py text eol=crlf
+/results/phase_transfer/v1/*.csv -text
+/results/channel_blend/v1/*.csv -text
+/results/phase_transfer/v1/*.json -text
+/results/channel_blend/v1/*.json -text
+*.npz binary
+*.zip binary

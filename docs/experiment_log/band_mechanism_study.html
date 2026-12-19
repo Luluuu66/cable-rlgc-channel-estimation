@@ -1,0 +1,259 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四頻段統計為何有效？｜實驗 15</title><style>
+:root{--ink:#192f32;--green:#006d61;--rust:#b14622}*{box-sizing:border-box}html{scroll-padding-top:75px}body{background:#fafaf6;color:var(--ink);margin:0;font:17px/1.85 system-ui,'Microsoft JhengHei',sans-serif}main,header,nav{max-width:1000px;margin:auto;padding:0 5%}header{padding-top:54px}header div,small,b,td,svg{font-variant-numeric:tabular-nums}header div{letter-spacing:.12em;color:var(--green);font:600 14px monospace}h1,h2,h3{line-height:1.4;text-wrap:balance}h1{font-size:clamp(31px,5vw,49px);margin:18px 0}header p{font-weight:600;font-size:20px;color:#536567}aside{background:#fafaf6f7;position:sticky;top:0;z-index:2;border-block:1px solid #cad4ce}nav{display:flex;overflow:auto;gap:23px;white-space:nowrap;padding-block:12px;font-size:15px}a{color:var(--green);text-underline-offset:4px}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}h2{margin:60px 0 22px;padding-top:22px;border-top:2px solid #234740;font-size:26px}h3{margin-top:44px;font-size:22px}main>p:nth-of-type(2){border-left:4px solid var(--green);padding:12px 20px;background:#eaf3ed}main{padding-bottom:75px}li{margin:12px 0}ul{padding-left:1.4em}.scroll,pre{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;background:white}td,th{padding:11px 13px;text-align:left;border-bottom:1px solid #dce3de;white-space:nowrap}th{background:#234740;color:white}.focus{background:#e0f1e9;font-weight:bold}figure{margin:26px 0;padding:22px;background:white;border-radius:15px;border:1px solid #dde3df;break-inside:avoid}figcaption{font-weight:700}figure p{font-size:14px;color:#4b6262}.pair{display:grid;grid-template-columns:1fr 1fr;gap:30px}small{float:right;color:#546a68}.bar{display:grid;grid-template-columns:64px 1fr 66px;align-items:center;font-size:14px;line-height:32px}.bar b{text-align:right;font:14px monospace}.axis{position:relative;height:100%;background:linear-gradient(90deg,transparent 49.6%,#879996 49.6% 50.4%,transparent 50.4%)}i{display:block;position:absolute;top:30%;height:40%;background:var(--green);border-radius:3px}svg{display:block;width:100%;max-width:670px;margin:auto;fill:#344e50;font:15px system-ui}code{overflow-wrap:anywhere}pre,.formula{background:#eaf0ed;border-radius:10px;padding:18px;font-size:15px}.formula{text-align:center;font:20px/1.8 Georgia,serif}
+@media(max-width:760px){.pair{grid-template-columns:1fr}figure{padding:13px}body{font-size:16px}header{padding-top:30px}}
+@media print{aside{display:none}body{font-size:10pt;background:white}main,header{max-width:none;padding:0}h2,h3{break-after:avoid;margin-top:20px}tr{break-inside:avoid}td,th{font-size:9pt;padding:5px;white-space:normal}pre{white-space:pre-wrap}*{print-color-adjust:exact}.scroll{overflow:visible}}
+</style><body><header><div>XLPE　/　實驗 15　·　2026-12-19</div><h1>四頻段統計為何有效？</h1><p>加入四頻段後，區間內誤差降低 43.1%，區間外增加 1.3%。</p></header><aside><nav><a href="#s0">外推結果</a><a href="#s1">機制對照</a><a href="#s2">研究判斷</a><a href="#s3">實驗設計</a><a href="#s4">數值與重現</a></nav></aside><main>
+<p>目的在釐清四頻段摘要為何改善健康電纜入口阻抗估計，以及這個改善能否延伸至訓練線長之外。2026-12-19，探索性模擬，實驗 15。</p>
+<p><strong>最符合結果的解釋是，整體幅值提供有用的線索，核函數重新加權讓模型更重視這項線索。</strong> 全頻 dB 均值或 RMS 一個數字加回原始複數通道，就能重現大部分區間內改善。四段連續的頻率位置沒有展現穩定的額外優勢。這項結論只適用於摘要路徑，原始通道仍保留完整頻序與相位。</p>
+<h2 id="s0">1　先看能否外推</h2>
+<figure><figcaption>圖 01　相對原始通道的 RMSE 改善量</figcaption><p>從中央零點向右表示誤差降低，向左表示誤差增加。兩圖刻度不同，請依數值比較。</p><div class="pair"><section><strong>內區</strong><small>刻度 ±1.4 Ω</small><div class="bar"><span>四頻段</span><div class="axis"><i style="width:44.636%;left:50%"></i></div><b>+1.2498</b></div><div class="bar"><span>全頻統計</span><div class="axis"><i style="width:46.296%;left:50%"></i></div><b>+1.2963</b></div><div class="bar"><span>打亂頻點</span><div class="axis"><i style="width:46.198%;left:50%"></i></div><b>+1.2935</b></div><div class="bar"><span>全頻均值</span><div class="axis"><i style="width:45.323%;left:50%"></i></div><b>+1.2690</b></div><div class="bar"><span>RMS</span><div class="axis"><i style="width:44.103%;left:50%"></i></div><b>+1.2349</b></div><div class="bar"><span>去 RMS</span><div class="axis"><i style="width:1.071%;left:50%"></i></div><b>+0.0300</b></div></section><section><strong>外區</strong><small>刻度 ±0.14 Ω</small><div class="bar"><span>四頻段</span><div class="axis"><i style="width:20.735%;right:50%;background:var(--rust)"></i></div><b>-0.0581</b></div><div class="bar"><span>全頻統計</span><div class="axis"><i style="width:23.169%;right:50%;background:var(--rust)"></i></div><b>-0.0649</b></div><div class="bar"><span>打亂頻點</span><div class="axis"><i style="width:23.023%;right:50%;background:var(--rust)"></i></div><b>-0.0645</b></div><div class="bar"><span>全頻均值</span><div class="axis"><i style="width:8.330%;left:50%"></i></div><b>+0.0233</b></div><div class="bar"><span>RMS</span><div class="axis"><i style="width:8.905%;left:50%"></i></div><b>+0.0249</b></div><div class="bar"><span>去 RMS</span><div class="axis"><i style="width:44.529%;right:50%;background:var(--rust)"></i></div><b>-0.1247</b></div></section></div></figure><div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>新配對區域</th>
+<th align="right">A 原始通道</th>
+<th align="right">E 加四帶</th>
+<th align="right">A − E 與 95% 區間（Ω）</th>
+<th align="right">E 受益家族</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外區 900–1,000 m</td>
+<td align="right">4.3200</td>
+<td align="right">4.3781</td>
+<td align="right">−0.0581 [−0.0832, −0.0320]</td>
+<td align="right">15/45</td>
+</tr>
+<tr>
+<td>內區 800–未滿 900 m</td>
+<td align="right">2.8977</td>
+<td align="right">1.6478</td>
+<td align="right">+1.2498 [0.9587, 1.5567]</td>
+<td align="right">44/45</td>
+</tr>
+</tbody>
+</table></div>
+<p>外減內的增益差為 <strong>−1.3079 Ω</strong> [−1.6244, −1.0078]。內區誤差降約 43.1%，外區增加約 1.3%。逐次刪除一對後，內區增益仍在 1.1645–1.3303 Ω，外區仍為 −0.0624 至 −0.0532 Ω。最差家族的 RMSE 在內區由 5.6272 降至 4.7117 Ω，外區由 6.4032 升至 6.6083 Ω。外區連逐頻訓練平均的 4.3325 Ω 都優於 E。</p>
+<h2 id="s1">2　拆開三個解釋</h2>
+<p>下表均為 RMSE（Ω），越低越好。除 A 外，均將原始通道與指定摘要各給一半距離權重，各自選核參數。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>摘要</th>
+<th align="right">內區</th>
+<th align="right">外區</th>
+<th>改變的資訊</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 無摘要</td>
+<td align="right">2.8977</td>
+<td align="right">4.3200</td>
+<td>基準</td>
+</tr>
+<tr class="focus">
+<td>E 連續四帶</td>
+<td align="right">1.6478</td>
+<td align="right">4.3781</td>
+<td>四均值、四標準差</td>
+</tr>
+<tr>
+<td>G 全頻均值和標準差</td>
+<td align="right">1.6014</td>
+<td align="right">4.3849</td>
+<td>拿掉分帶</td>
+</tr>
+<tr>
+<td>P 打亂頻點再分四組</td>
+<td align="right">1.6041</td>
+<td align="right">4.3845</td>
+<td>維數相同，移除鄰接</td>
+</tr>
+<tr>
+<td>U 逐筆打亂四帶標籤</td>
+<td align="right">2.9704</td>
+<td align="right">4.5299</td>
+<td>保留每帶數值，打破跨樣本對齊</td>
+</tr>
+<tr>
+<td>M 全頻 dB 均值</td>
+<td align="right">1.6286</td>
+<td align="right">4.2967</td>
+<td>一維整體幅值</td>
+</tr>
+<tr>
+<td>R 全頻 RMS 轉 dB</td>
+<td align="right">1.6628</td>
+<td align="right">4.2951</td>
+<td>一維，強訊號權重較高</td>
+</tr>
+<tr>
+<td>B 只加四帶均值</td>
+<td align="right">1.6487</td>
+<td align="right">4.3300</td>
+<td>去掉帶內離散度</td>
+</tr>
+<tr>
+<td>V 只加全頻標準差</td>
+<td align="right">2.8674</td>
+<td align="right">4.4213</td>
+<td>保留整體起伏</td>
+</tr>
+<tr>
+<td>Q 只加四帶標準差</td>
+<td align="right">2.8688</td>
+<td align="right">4.4515</td>
+<td>保留局部起伏</td>
+</tr>
+<tr>
+<td>N 除以逐筆 RMS 後算四帶</td>
+<td align="right">2.8677</td>
+<td align="right">4.4447</td>
+<td>摘要移除絕對幅值</td>
+</tr>
+<tr>
+<td>C 逐筆減去全頻 dB 均值後算四帶</td>
+<td align="right">2.8681</td>
+<td align="right">4.4329</td>
+<td>改用另一種去尺度方式</td>
+</tr>
+<tr>
+<td>D 四個 VMD 模態的極差與中心</td>
+<td align="right">2.4209</td>
+<td align="right">4.4628</td>
+<td>既有八維替代</td>
+</tr>
+<tr>
+<td>X 八維獨立高斯雜訊</td>
+<td align="right">2.9514</td>
+<td align="right">4.3379</td>
+<td>檢查任意加八維是否有利</td>
+</tr>
+</tbody>
+</table></div>
+<h3>整體幅值提供了什麼？</h3>
+<p>R 和 M 都保留 A。內區 R−E 為 +0.0149 Ω [−0.0321, 0.0658]，M−E 為 −0.0192 Ω [−0.0618, 0.0217]。資料無法確定這些小差異的方向，也未證明等效。移除整體幅值後，N 和 C 都比 E 多約 1.22 Ω，僅留四帶均值則只差 0.0008 Ω。這幾個對照共同支持幅值解釋。</p>
+<p><strong>為何線長線索很強，單加標準差卻幾乎沒用？</strong> 訓練集的全頻 dB 標準差與線長相關達 0.99995，與負載只有 −0.038。原始通道已能找到長度接近的樣本。RMS 與線長和負載的相關分別為 −0.617 和 +0.780，可能補上了負載資訊。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>內區每筆最近訓練樣本</th>
+<th align="right">平均線長絕對差（m）</th>
+<th align="right">平均負載絕對差（Ω）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td align="right">1.12</td>
+<td align="right">19.40</td>
+</tr>
+<tr>
+<td>A + 四帶 E</td>
+<td align="right">1.29</td>
+<td align="right">10.34</td>
+</tr>
+<tr>
+<td>A + RMS</td>
+<td align="right">2.01</td>
+<td align="right">8.74</td>
+</tr>
+<tr>
+<td>A + 去 RMS 四帶 N</td>
+<td align="right">1.12</td>
+<td align="right">19.48</td>
+</tr>
+<tr>
+<td>A + 全頻標準差 V</td>
+<td align="right">1.12</td>
+<td align="right">19.41</td>
+</tr>
+<tr>
+<td>單獨四帶</td>
+<td align="right">6.03</td>
+<td align="right">2.12</td>
+</tr>
+</tbody>
+</table></div>
+<p>E 在維持線長接近的同時，讓最近鄰負載差距縮小約 47%。單用四帶更接近負載，卻犧牲線長匹配。外區 E 最近鄰平均仍相差 54.02 m，與內區的 1.29 m 差距很大。最近鄰用來解讀核距離，LS-SVM 預測仍使用全部訓練樣本。這些相關和距離無法證明負載是唯一中介因素。</p>
+<h3>固定的頻率位置有必要嗎？</h3>
+<p>P 對所有樣本使用同一組頻點排列。U 則對每筆樣本獨立排列四個均值及其配對標準差。兩者各用種子 42–61，先對 20 次的平方誤差取平均，再開根。每次都重新訓練，沒有挑最佳種子。</p>
+<ul>
+<li>內區 G、P 分別比 E 低 0.0465 和 0.0437 Ω。P−E 區間為 [−0.0821, −0.0156] Ω。外區 E 略勝 P 0.0064 Ω [0.0035, 0.0097]，但兩者都輸給 A。連續頻帶的優勢未跨區重現。</li>
+<li>U 大幅退步，提示跨樣本比較必須有一致的尺度與座標。U 同時改變欄位變異和距離，無法單獨證明實體頻段邊界有用。按帶均值排序的 T 在全部 690 筆都是第四帶至第一帶，等於固定反轉欄位，與 E 距離相同，無法用此測試辨認位置效果。</li>
+</ul>
+<h3>核權重如何改變結果？</h3>
+<figure><figcaption>圖 02　四帶權重與 RMSE（Ω）</figcaption><p><b style="color:#006d61">● 內區</b>　<b style="color:#b14622">● 外區</b>　折線連接五個實測設定，數值越低越好。</p><svg aria-label="四帶權重與兩區 RMSE 曲線，數值見下表" role="img" viewbox="0 0 560 276"><path d="M46 214H530" stroke="#d9dfda"></path><text x="20" y="219">1</text><path d="M46 168H530" stroke="#d9dfda"></path><text x="20" y="173">2</text><path d="M46 122H530" stroke="#d9dfda"></path><text x="20" y="127">3</text><path d="M46 76H530" stroke="#d9dfda"></path><text x="20" y="81">4</text><path d="M46 30H530" stroke="#d9dfda"></path><text x="20" y="35">5</text><text text-anchor="middle" x="54" y="244">0</text><text text-anchor="middle" x="170" y="244">0.25</text><text text-anchor="middle" x="286" y="244">0.5</text><text text-anchor="middle" x="402" y="244">0.75</text><text text-anchor="middle" x="518" y="244">1</text><polyline fill="none" points="54,126.70801113859443 170,181.0653408925375 286,184.19914148356094 402,181.8045786032651 518,42.950529183678896" stroke="#006d61" stroke-width="3"></polyline><circle cx="54" cy="126.70801113859443" fill="#006d61" r="5"></circle><circle cx="170" cy="181.0653408925375" fill="#006d61" r="5"></circle><circle cx="286" cy="184.19914148356094" fill="#006d61" r="5"></circle><circle cx="402" cy="181.8045786032651" fill="#006d61" r="5"></circle><circle cx="518" cy="42.950529183678896" fill="#006d61" r="5"></circle><polyline fill="none" points="54,61.27981326304746 170,59.64240566197685 286,58.60909223700136 402,55.593592751342726 518,53.918616140965526" stroke="#b14622" stroke-width="3"></polyline><circle cx="54" cy="61.27981326304746" fill="#b14622" r="5"></circle><circle cx="170" cy="59.64240566197685" fill="#b14622" r="5"></circle><circle cx="286" cy="58.60909223700136" fill="#b14622" r="5"></circle><circle cx="402" cy="55.593592751342726" fill="#b14622" r="5"></circle><circle cx="518" cy="53.918616140965526" fill="#b14622" r="5"></circle><text text-anchor="middle" x="286" y="271">四帶權重 η</text></svg></figure><div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th align="right">四帶權重 η</th>
+<th align="right">驗證</th>
+<th align="right">內區</th>
+<th align="right">外區</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">0（A）</td>
+<td align="right">3.7319</td>
+<td align="right">2.8977</td>
+<td align="right">4.3200</td>
+</tr>
+<tr>
+<td align="right">0.25</td>
+<td align="right">2.6313</td>
+<td align="right">1.7160</td>
+<td align="right">4.3556</td>
+</tr>
+<tr class="focus">
+<td align="right">0.50</td>
+<td align="right">2.4724</td>
+<td align="right">1.6478</td>
+<td align="right">4.3781</td>
+</tr>
+<tr>
+<td align="right">0.75</td>
+<td align="right">2.5259</td>
+<td align="right">1.6999</td>
+<td align="right">4.4436</td>
+</tr>
+<tr>
+<td align="right">1（單獨四帶）</td>
+<td align="right">5.6827</td>
+<td align="right">4.7185</td>
+<td align="right">4.4800</td>
+</tr>
+</tbody>
+</table></div>
+<p>驗證集選到 0.50。只給摘要四分之一權重已有大幅改善，完全移除複數通道則變差。單用 RMS 的內區誤差也高達 4.8949 Ω。加隨機八維沒有相同效果。這支持兩路互補，無法把幅值內容與核權重拆成兩筆可相加的貢獻率。</p>
+<p>另把所有方法固定在 E 的核寬 1、正則化 10⁻⁸。此時 A 的內外區誤差為 4.0928、4.7309 Ω，連外區都會看似有 0.3529 Ω 的融合增益。A 自行驗證選到相同核寬、正則化 0.1 後，外區結論翻轉。<strong>共用 E 的參數會高估改善。</strong> 固定設定下 G、P、M、R 的中點結果仍與各自選參相同，幅值解釋不依賴這幾組的參數差異。</p>
+<h2 id="s2">3　研究判斷</h2>
+<p>建議下一輪保留 A、A + 全頻 dB 均值、A + RMS 和 E。先確認不同接收增益下是否仍能利用幅值，再決定是否值得調整分帶邊界。外區 R 和 M 相對 A 僅改善 0.0249 [0.0130, 0.0387] 和 0.0233 [0.0086, 0.0398] Ω。這些探索性差值不足以宣告外推問題已解決。</p>
+<p>最強反例是模擬接收鏈的增益很穩定，模型可能把整體幅值當作特定模擬條件下的負載代理。加入逐筆未知增益、改變負載型態及重抽整套訓練集，才能檢驗這條解釋。此處沒有驗證實體電纜、老化辨識或其他 SNR。</p>
+<h2 id="s3">設計與讀法</h2>
+<p>本次沿用<a href="../../experiments/13_length_pilot/run.py">先導 13</a> 的健康 XLPE v2 模擬。舊結果已看過，另抽新家族作探索性重驗。<a href="../../experiments/15_band_mechanism/plan.md">評分前計畫</a> 記錄了假說與補充對照。未使用實驗 14 的盲測標籤。</p>
+<ul>
+<li>MATLAB 以種子 20261220 生成 210 個訓練、45 個驗證線長，各自均勻取自 [500, 900) m。另取 45 對線長，每對在 [800, 900) 和 [900, 1000) m 各抽一條，共用兩個獨立抽自 25–100 Ω 的電阻。四筆雜訊獨立。690 筆觀測使用 20 dB、32 個 OFDM 符號，取 1–29.96875 MHz 共 928 點。這個配對控制負載，無法將連續線長效應與跨過訓練邊界完全分開。</li>
+<li>目標是逐頻複數入口阻抗。每個區域將 45 對 × 2 負載 × 928 頻點的 |Ẑ − Z|² 等權平均再開根。主結果表中差值為對照 RMSE 減 E，正值有利 E。依 45 對同步重抽一萬次，種子 3314，取百分位 95% 區間。只涵蓋固定訓練及驗證集下的配對變異。未校正多重比較，沒有工程等效界值。</li>
+<li>A 為通道實虛部共 1,856 維。E 將 20 log₁₀|Ĥ| 按頻率連續切為四組，各 232 點，取四個均值與四個母體標準差。各路各欄用訓練集均值、標準差標準化，再除以該路維數的平方根。只改摘要，始終保留 A 的頻序。摘要單獨使用時例外。</li>
+<li>LS-SVM 含自由截距。每個固定權重各用同一驗證集選寬度 σ = 2⁻³, …, 2³ 和 λ = 10⁻⁸, …, 10⁴，核寬每級乘 2，正則化每級乘 10。先導 E 碰到舊下界，故事前往下多查兩級。選好後不併入驗證集重訓。各方法共用同一批觀測。</li>
+</ul>
+<div class="formula">K(i, j) = exp { − [(1 − η) ‖aᵢ − aⱼ‖² + η ‖sᵢ − sⱼ‖²] / (2σ²) }</div>
+<p>因此加摘要必然改變核距離。中點讓兩路在訓練樣本上的平均平方距離貢獻相等，不保證每對樣本都各半。重複 A 後等權拼接的距離與 A 一致，直接拼接 E 也與加權公式相符。這兩項都以數值斷言檢查。</p>
+<h2 id="s4">數值檢查與重現</h2>
+<ul>
+<li>工作樹基於 bf855d6，含既有未提交變更。MATLAB R2026a、Python 3.12.14、NumPy 1.26.4、SciPy 1.13.1。新線長和雜訊種子已與先導及 3,600 筆樣本清單核對無重疊。先導舊網格 A、E 內外區均重現至 10⁻⁶ Ω。</li>
+<li>首輪模擬未過聯合檢查，保持種子與容差，VMD 迭代上限從 2,000 放寬至 8,000，留四倍餘裕。僅一筆需要 2,114 次，全部收斂，最大 SNR 偏差 0.0515 dB。沒有刪例。此修正只涉及 D 的特徵。</li>
+<li>209 種設計共 19,019 組驗證設定。以特徵分解加速選參，先寫入選定參數，再算兩區誤差。所有選中設定都用直接解核對驗證誤差，另以專案原求解器複核 14 種設計的兩區逐家族損失。這是程式內分割，未實體封存標籤。</li>
+<li>116 組選到正則化下界，未依評分擴網格。E 中點條件數約 5.19 × 10⁹，全部選中設定最大相對方程殘差 3.74 × 10⁻¹³。小殘差不保證外推穩定。特別是完全移除 A、單獨用全頻標準差時，驗證 4.9909 Ω，外區達 2,742.92 Ω（核寬 0.125，正則化 10⁻⁸）。保留異常值，未確認其數值敏感度，不能據此認定標準差本身造成失效。</li>
+<li>新資料 MAT 檔 SHA-256 為 <code>bdf0e123cc9e15d41cbab1d2433d0bc0f352ab14d0e92e747b9adc3e5982f1cd</code>。重跑需原專案的 v2 參數、VMD 設定、先導資料與 3,600 筆清單。於專案根目錄使用 cable-ml 環境執行下列指令，會更新實驗 15 輸出。</li>
+</ul>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Force results/15_band_mechanism
+matlab -batch "addpath('experiments/15_band_mechanism'); generate_mechanism"
+$env:OPENBLAS_NUM_THREADS='1'
+python experiments/15_band_mechanism/study.py
+python experiments/15_band_mechanism/analyze.py
+python experiments/15_band_mechanism/check.py
+</code></pre>
+<p><a href="../../experiments/15_band_mechanism/">實驗程式</a> · <a href="../../results/15_band_mechanism/summary.csv">全部評分</a> · <a href="../../results/15_band_mechanism/contrasts.csv">配對差值與區間</a> · <a href="../../results/15_band_mechanism/diagnostics.csv">核參數與殘差</a> · <a href="../../results/15_band_mechanism/neighbors.csv">最近鄰診斷</a> · <a href="../../results/15_band_mechanism/loss.npz">逐家族損失</a></p></main></body></html>

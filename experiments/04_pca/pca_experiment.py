@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.utils import paths
 
 import numpy as np
-import sys, csv
+import csv
 
 root = Path(__file__).resolve().parent
 from src.training import regression as base
@@ -44,13 +44,7 @@ for label, z in [("db", a["H_est_db"].T), ("complex", raw)]:
 save("variance.csv", variance)
 grid, selected = [], {}
 for key, x in xs.items():
-    rows = []
-    for w in base.WIDTHS:
-        k = base.kernel(x, tr, tr, w)
-        q = base.kernel(x, tr, va, w)
-        for lam in base.LAMBDAS:
-            p = base.predict(k, q, y[tr], lam)
-            rows.append(dict(model=key, width=w, lam=lam, **base.metrics(y[va], p)))
+    rows = [dict(model=key, **r) for r in base.validation_grid(x, y, tr, va)]
     selected[key] = min(rows, key=lambda r: r["rmse_ohm"])
     grid.extend(rows)
 save("validation_grid.csv", grid)

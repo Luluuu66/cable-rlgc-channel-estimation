@@ -1,0 +1,54 @@
+{
+  "model": "E_ref-L v2",
+  "matlab_version": "26.1.0.3030274 (R2026a) Prerelease",
+  "frequency_count": 1857,
+  "frequency_range_hz": [
+    1.0E+6,
+    3.0E+7
+  ],
+  "frequency_spacing_hz": 15625,
+  "rk4_refinement_level": 2,
+  "rk4_steps": [
+    17512,
+    128,
+    600,
+    128
+  ],
+  "rk4_relative_changes": [
+    1.7385795504220102E-10,
+    1.074545183022942E-11
+  ],
+  "bessel_boundary_residual": 7.0761376667036344E-14,
+  "max_relative_inner_outer_total": [
+    1.4080306698338942E-13,
+    7.432466625189281E-13,
+    5.4846214361666189E-14
+  ],
+  "max_absolute_inner_outer_total_ohm_per_m": [
+    1.5766293746686604E-13,
+    1.0760099878808029E-13,
+    2.0692122513330398E-13
+  ],
+  "max_total_relative_frequency_hz": 1.203125E+6,
+  "max_R_relative_difference": 4.7099522169583276E-12,
+  "max_L_relative_difference": 4.6435966418743357E-14,
+  "timing_bessel_rk4_seconds": [
+    [
+      0.1737077,
+      5.3638534
+    ],
+    [
+      0.3577858,
+      5.7492769
+    ],
+    [
+      0.1909443,
+      5.3043912
+    ]
+  ],
+  "median_bessel_rk4_seconds": [
+    0.1909443,
+    5.3638534
+  ],
+  "rk4_over_bessel_time_ratio": 28.091194133577172
+}

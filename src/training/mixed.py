@@ -3,6 +3,7 @@ import numpy as np
 from scipy.io import loadmat
 from src.training import regression as base
 from src.features.channel import features
+from src.models.classical.lssvm import rbf_from_distance
 from src.utils import paths
 
 ROOT = paths.ROOT / "experiments/03_snr/mixed"
@@ -41,20 +42,35 @@ def data():
     )
 
 
+def squared_distances(a, b):
+    """Pairwise squared distances without an extra full-size temporary."""
+    norms = (a * a).sum(1)
+    right = norms if a is b else (b * b).sum(1)
+    d = a @ b.T
+    d *= -2
+    # Retain the original addition order for the ill-conditioned RBF fits.
+    for i in range(0, len(a), 256):
+        d[i:i+256] += norms[i:i+256, None] + right
+    return np.maximum(d, 0, out=d)
+
+
 def dist(x, i, j):
-    a, b = x[i], x[j]
-    return np.maximum((a * a).sum(1)[:, None] + (b * b).sum(1) - 2 * (a @ b.T), 0)
+    left = x[i]
+    return squared_distances(left, left if i is j else x[j])
 
 
 def centered(d, w, col=None):
-    k = np.exp(-d / (2 * w * w))
+    k = rbf_from_distance(d, w)
     if col is None:
         col = k.mean(0)
-    return k - k.mean(1, keepdims=True) - col + col.mean(), col
+    k -= k.mean(1, keepdims=True)
+    k -= col
+    k += col.mean()
+    return k, col
 
 
-def main(level, feature_builder=features, out=OUT, check_previous=True):
-    a, tr, va, te, y, h, db, v = data()
+def main(level, feature_builder=features, out=OUT, check_previous=True, dataset=None):
+    a, tr, va, te, y, h, db, v = data() if dataset is None else dataset
     mix = level == "mix"
     units = S if mix else [int(level)]
     inds = lambda ids, ss: np.concatenate([ids + 600 * S.index(s) for s in ss])

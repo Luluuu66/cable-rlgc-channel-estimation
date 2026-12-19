@@ -1,0 +1,127 @@
+{
+  "version": "v1",
+  "seed": 202612190532,
+  "python": "3.12.14",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "sklearn": "1.5.2",
+  "joblib": "1.6.0",
+  "checks": {
+    "design": {
+      "unique_new_lengths": 2175,
+      "checked_historical_lengths": 2760,
+      "length_collisions": 0,
+      "previous_phase_lengths": 2175,
+      "previous_phase_collisions": 0
+    },
+    "physics": {
+      "max_H": 5.551548787055442e-16,
+      "max_Z": 9.306821551596822e-14,
+      "full_fft_cases": 160,
+      "measured_over_expected": 0.9984495262731325
+    },
+    "pilot": {
+      "status": "passed",
+      "E_P_H2": [
+        [
+          1.5904445418010098,
+          4.301372681957315
+        ],
+        [
+          0.4041129807547642,
+          1.0380463688784234
+        ],
+        [
+          1.61450553403343,
+          1.4185407252084732
+        ]
+      ]
+    },
+    "expert_check": 2.4694509769172213e-11,
+    "ground_truth_projection": true
+  },
+  "models": [
+    {
+      "fit": 1,
+      "fixed": [
+        0.5687830972789978,
+        0.45660593661617394,
+        0.3105999512598806,
+        0.21919822143792939
+      ],
+      "independent_queries": true,
+      "bytes": 45264605
+    },
+    {
+      "fit": 2,
+      "fixed": [
+        0.5355821368469476,
+        0.45272265123016,
+        0.30913057362166196,
+        0.22008372996626227
+      ],
+      "independent_queries": true,
+      "bytes": 45250493
+    },
+    {
+      "fit": 3,
+      "fixed": [
+        0.5793919774370955,
+        0.4539392870025406,
+        0.3022407001612298,
+        0.20844592112294236
+      ],
+      "independent_queries": true,
+      "bytes": 45212765
+    },
+    {
+      "fit": 4,
+      "fixed": [
+        0.5812403814365424,
+        0.529540756558354,
+        0.36652786934465,
+        0.2588748029978753
+      ],
+      "independent_queries": true,
+      "bytes": 45231485
+    },
+    {
+      "fit": 5,
+      "fixed": [
+        0.5548833730472132,
+        0.5147244845764021,
+        0.3620079087570627,
+        0.2691245662493563
+      ],
+      "independent_queries": true,
+      "bytes": 45168989
+    }
+  ],
+  "inputs": {
+    "experiments/phase_transfer/protocol.md": "882393c94a7f0ea7ff1b438eb2cfccf03b3a67024aea675166ff7012947931cc",
+    "experiments/phase_transfer/simulation.py": "f892315612d35095346ea6789c79d3d29e6f905ee116a466af8e3fb0e84046ba",
+    "experiments/phase_transfer/models.py": "98f80ecf89280034ff3b5d5b4c2a3e193c478303fded62e5f622872b69d6a789",
+    "experiments/phase_transfer/prepare.py": "e87a5733dd4fca6d11b0a7d8b3eb29f8190043c0db712bd6cd24ebafde602dfe",
+    "datasets/reference/01_cable_parameters/results/health_v1_v2/v2_rlgc.csv": "45a87f21c6a7225182ccbd5cf5d13fae67eb13e308639a701ec04b434267c0c8",
+    "configs/models/lssvm.yaml": "1b010cbda92ad2b6f1e8238fceb2dc5672d83ddc06521550e6c511f2b3e6f94f",
+    "src/features/statistical.py": "2fefc3fa92d625b3a053436cfadff2b514c15b78190150838c2b6b7f49e76c15",
+    "src/data/preprocessing.py": "8ee43583190c66ab266015ded8535b5a86e7d86b7bfea967427020a5d576425f",
+    "src/models/classical/lssvm.py": "672e76983b0ac09be6b6c8ddfa8b578fefddd3259567dfad14e40bdee73c7454",
+    "experiments/channel_blend/protocol.md": "26d4f3b0159edf69267256786cdbd9e1464016f6d448bd12f2a4a5df574bd0a6",
+    "experiments/channel_blend/design.py": "90e08d4c626217178b6bf974c14cc9fe845aa3bb7bc7b0cfe4e8e0bd73648f4a",
+    "experiments/channel_blend/blend.py": "9d5caf85102f1a4c8bff0038fe3346b1c3e6d61909733e049db38bcd95b83141",
+    "experiments/channel_blend/fit.py": "00c21dc34e4d74e610dc7072d3663b2459f9f86ff63dd9b321db574c4e55cbe3",
+    "experiments/channel_blend/run.py": "3bacf7478821439b21a4f009a6d5838ed1c12256af30123a80efd39fd57323bb",
+    "experiments/channel_blend/evaluate.py": "21142b18d648c93024a2367bdb80c67590ff9f126ce763c6effbe3d49fb1bd72"
+  },
+  "files": {
+    "design.npz": "c2e3659a0c0e4922dd4d38167080d6c5598f0b0e029efb11fb20ff7feb8a5ddd",
+    "development.csv": "5a4d86e0f4ce41d0b0aba273accdc5a3466d02625e58b3489c34884b188fdfc7",
+    "model1.joblib": "3d14296fc7d6ed42d389ec515f10497ae644edec4936ceaa4afaa6abe5a44aeb",
+    "model2.joblib": "da6ca0881e6f4b2b8be7e2e790ffdf6c7a8f458938f1ee87a86fc8af1e155510",
+    "model3.joblib": "f2a86dbda5715970d04332088aacf1d4d7b3f34c804ac3deb08afef770f98566",
+    "model4.joblib": "0bec5574635f1e35fc11b61dabff3866e1bae8a08b950143259e5b8ca85a94f0",
+    "model5.joblib": "115ddce8b297d40c091ad595764e2a334a3cf04e3016b83e3fcd9f9fa29c9ac1",
+    "test.csv": "f55ed0c65da5cf0d3ac558212d0698ef2df4c683d550678060e23deaf4b66d16"
+  }
+}

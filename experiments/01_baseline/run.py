@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.utils import paths
 import csv
 import numpy as np
-from src.training.regression import load, normalize, kernel, predict, metrics, LAMBDAS, WIDTHS
+from src.training.regression import load, normalize, kernel, predict, metrics, validation_grid
 
 OUT = paths.result("01_baseline")
 
@@ -24,13 +24,8 @@ def main():
     designs = {"ridge": raw, "lssvm": raw, "vmd_lssvm": augmented}
     grid, best = [], {}
     for name, features in designs.items():
-        candidates = []
-        for width in [None] if name == "ridge" else WIDTHS:
-            k = kernel(features, tr, tr, width)
-            q = kernel(features, tr, va, width)
-            for lam in LAMBDAS:
-                p = predict(k, q, y[tr], lam)
-                candidates.append(dict(model=name, width=width, lam=lam, **metrics(y[va], p)))
+        scores = validation_grid(features, y, tr, va, linear=name == "ridge")
+        candidates = [dict(model=name, **row) for row in scores]
         grid.extend(candidates)
         best[name] = min(candidates, key=lambda r: r["rmse_ohm"])
     write("validation_grid.csv", grid)

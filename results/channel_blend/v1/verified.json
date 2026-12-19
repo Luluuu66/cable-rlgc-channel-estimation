@@ -1,0 +1,24 @@
+{
+  "cells": 175,
+  "fits": 1005,
+  "checks": 140,
+  "anchor_curves": 7200,
+  "paired_intervals": 8,
+  "max_abs_rmse_difference": 1.3233858453531866e-12,
+  "noise_range": [
+    0.9988167883684009,
+    1.0016663606686784
+  ],
+  "numerical_tolerance": 1e-12,
+  "counts_adjusted": 17,
+  "saved": {
+    "cells.csv": "952de9f9244c556443d3b6561b2898aa35b2657d60b8a5937afd1788e1dad95c",
+    "summary.csv": "e1fa8b7a114db6887196c08f613f8a0e766fae43ecdd57a2eb5a4326a89c53ff",
+    "fits.csv": "80a27f8223f1302a906aa2d37a53e059e3967f9065e422b442c57a2e962fd1a4",
+    "complete.json": "15514da84304aa92ca2dd923e4488944aba6b4f0796bb7b414d052614a4c4a90",
+    "locked.json": "f6dee52bc38d56dc464bdd212736efd04ca2dc894a7e16c6f77511cdf292e9c2",
+    "started.json": "2d53538c3d13e9cd403a239c189f9fe7ba67bdc68c9ae1f2263e9febd5644244",
+    "cells_checked.csv": "5fa6fd813cff5093cf9f4784bafd38e993e4a0340b0c1dbda8f472e2d0ae798d",
+    "numerical_ties.csv": "3f8ee51d91b3427d3ee7e7704bc420a9b6e1c96949a789e426f7404158f52c0f"
+  }
+}

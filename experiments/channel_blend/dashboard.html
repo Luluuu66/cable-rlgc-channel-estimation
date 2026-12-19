@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通道混合模型｜跨線長比較</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8f5;--ink:#182f36;--mute:#54686d;--green:#006451;--red:#973c12;--line:#d2dcd9;--violet:#564997;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:1130px;margin:auto;padding:34px 36px 56px}
+header,nav,.flex,.legend,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;justify-content:space-between}
+nav{font:600 13px/1.6 var(--mono);letter-spacing:.08em;color:var(--green)}
+nav div{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+a{font:500 14px system-ui;color:var(--green);text-underline-offset:4px;letter-spacing:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.7vw,43px);line-height:1.35;letter-spacing:.01em;margin:27px 0 9px}
+h2{font-size:23px;line-height:1.45;margin:0 0 8px}
+h3{font-size:17px}
+p{color:var(--mute);line-height:1.75}
+small,.note,label{font-size:13px;color:var(--mute)}
+section{border-top:1px solid var(--line);padding-top:24px;margin-top:28px}
+#answer{padding:14px 0 0;font-weight:600;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 12px}
+.metrics>div{background:white;border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.metrics b{display:block;font:600 clamp(22px,3vw,32px) var(--mono);letter-spacing:-.04em;margin:8px 0}
+.metrics span{color:var(--mute);font-size:14px}
+.metrics .main{background:#183f41;border-color:#183f41;color:white}
+.metrics .main span,.metrics .main small{color:#d6ece8}
+.actions{justify-content:flex-start;align-items:end;margin:20px 0 16px}
+select{display:block;background:#fff;color:var(--ink);border:1px solid #a2b5b3;border-radius:10px;font-family:inherit;font-size:15px;padding:8px 20px 8px 12px;min-height:42px;margin-top:5px;max-width:100%}
+button,select,summary{cursor:pointer}
+:focus-visible{outline:3px solid #1965b7;outline-offset:2px}
+.positive{color:var(--green)}.negative{color:var(--red)}
+.scroll{overflow:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px}
+td{font-family:var(--mono)}th{color:var(--mute);font-weight:500}
+td:first-child,th:first-child{text-align:left;font-family:inherit}
+tr:last-child td{border:none}
+.ours td{color:var(--green);font-weight:700;background:#f0f7f4}
+.grid{min-width:685px;border-collapse:separate;border-spacing:5px}
+.grid th,.grid td{text-align:center;padding:0;border:0}
+.grid th{font-weight:600}
+.grid th:first-child{width:146px;text-align:left;background:var(--bg);position:sticky;left:0;z-index:2}
+.grid th small{font-weight:400;font-size:11px;color:#814424;margin-left:6px}
+.grid button{display:block;width:100%;font:600 15px var(--mono);border:2px solid transparent;border-radius:10px;min-height:46px;padding:0 3px}
+.grid button:hover{border-color:#92a8a3}
+.grid button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px white}
+#focus{border:1px solid var(--line);border-radius:18px;padding:20px 24px;background:white;margin-top:16px}
+#focus .flex{margin-bottom:12px}
+#focus table{min-width:570px}
+.sides{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(215px,1fr);align-items:start;gap:26px}
+.weights{margin-top:10px}
+.weights>b{font-size:14px}
+.weights .flex{font-size:13px;color:var(--mute);margin-top:12px;margin-bottom:2px!important}
+.weights .flex b{font:600 14px var(--mono);color:var(--violet)}
+.track{border-radius:8px;background:#dce5e5;height:9px;overflow:hidden}
+.fill{height:100%;background:#7463ad}
+#bias{margin-top:12px}
+summary{font-weight:600;padding:10px 0}
+details{margin-top:14px}
+details p{margin-bottom:8px;font-size:14px}
+footer{margin:30px 0;font-size:13px;color:var(--mute)}
+@media(max-width:980px){.sides{grid-template-columns:1fr;gap:6px}#focus{padding:16px}.weights{margin-bottom:12px}}
+@media(max-width:720px){main{padding:20px 14px 42px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics>div{padding:13px}.metrics span,.metrics small{font-size:12px}.actions{gap:10px}th,td{padding:7px 8px}.grid th:first-child{width:119px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>XLPE　/　Z<sub>in</sub>　·　EXP-016</span>
+<div><a href="../../docs/experiment_log/channel_blend.md">研究報告</a><a href="../../results/channel_blend/v1/cells_checked.csv" download>下載逐格數據</a></div></nav>
+<header><div><h1>相位補償與 H² 混合後，能穩定勝出嗎？</h1>
+<p>每筆只輸入含雜訊的通道，分四個頻帶調整相位補償與 H² 的比例。所有誤差為複數 RMSE，單位 Ω，越低越好。</p></div></header>
+<section>
+<h2>訓練線長以外的 105 個條件</h2>
+<p>模型在 500 至未滿 900 m 訓練。下列平均涵蓋 400–500、900–1,000、1,000–1,100 m，五種負載和七級接收 SNR。</p>
+<div id="metrics" class="metrics"></div>
+<p id="answer"></p>
+<div class="scroll"><table id="primary" aria-label="外推條件下四項主要比較"></table></div>
+<p class="note">改善量為對照誤差減混合誤差。區間來自配對重抽五批訓練和 180 個測試組共 10,000 次，四項預定比較經 Bonferroni 校正。F 與主模型共用校準資料，每個頻帶各取一個固定比例。</p>
+</section>
+<section>
+<h2>依負載、線長與 SNR 查看表現</h2>
+<p>預設每格取三個原方法中誤差最低的一個作對照。正值代表混合模型在該格同時勝過三者。點選數字，查看模型誤差與平均權重。</p>
+<div class="actions">
+<label>負載<select id="load">
+<option value="R">純電阻 25–100 Ω</option>
+<option value="low">低電阻 15–25 Ω</option>
+<option value="high">高電阻 100–110 Ω</option>
+<option value="RC">串聯 RC</option>
+<option value="RL">串聯 RL</option>
+</select></label>
+<label>比較對象<select id="ref">
+<option value="best">原三者中最低誤差</option>
+<option value="E">原版 LS-SVM</option>
+<option value="P">相位補償</option>
+<option value="H2">H² 回歸</option>
+<option value="F">校準後固定四帶比例</option>
+<option value="Half">各半混合</option>
+<option value="Scalar">整條曲線共用權重</option>
+<option value="Strict">僅原訓練資料學權重</option>
+<option value="Hplus">加入校準資料的 H²</option>
+</select></label>
+</div>
+<div class="legend note"><span id="caption"></span><span><b class="positive">＋ 混合誤差較低</b>　 <b class="negative">− 對照誤差較低</b></span></div>
+<div class="scroll"><table class="grid" id="grid" aria-label="對照減混合模型的誤差差值"></table></div>
+<p class="note" id="counts"></p>
+<div id="focus" aria-live="polite"></div>
+<p class="note">每格含 180 個測試組，每組兩個負載取值。分組及重訓勝次為描述統計，事後將差距不超過 10⁻¹² Ω 的勝負計為數值平手。所有格的合併勝負均不變。逐格 95% 區間沒有多重校正。所有線長區間均含下界、不含上界。顏色深淺僅用於同一張表內比較。</p>
+</section>
+<section>
+<h2>權重調整的額外價值</h2>
+<p>外推 105 格合併結果。先對每個模型的平方誤差等權平均，再開根號。最右欄為 180 個測試組的組間第 95 百分位。</p>
+<div class="scroll"><table id="controls" aria-label="校準與混合方法對照"></table></div>
+<p id="bias"></p>
+<details><summary>模型能看到什麼？</summary>
+<p>三個原方法各用 210 個訓練線長、420 筆純電阻及 20 dB 觀測。混合模型的兩個專家完全相同，另外用 45 個獨立線長、五類負載與七級 SNR 校準權重。在實際推論時，無真實線長、負載、SNR、RLGC 或目標阻抗可用。</p>
+<p>相位補償的權重為 w，H² 的權重為 1 − w。四個頻帶各有一個獨立回歸器，讀取通道功率分布、相鄰相角、複數相關和到訓練通道的距離。訓練時以兩個專家的差異能量加權。每帶的實部與虛部共用權重。</p>
+<p>僅原訓練資料的版本以同線長分組做五折折外預測，不添加校準樣本。H² 加資料則用相同額外標記重新擬合。錯配權重在同一條件中循環交換不同組的權重。理想下限用測試真值計算，只用於診斷。</p>
+</details>
+<details><summary>資料與解讀限制</summary>
+<p>測試共 900 個新線長、9,000 個物理條件、63,000 筆通道觀測。五批獨立訓練共用相同測試組。組間 P95 先對單組跨重訓、條件與兩筆負載取值合併 MSE，再取 RMSE 的組間第 95 百分位。</p>
+<p>健康 v2、50 Ω 訊源、理想同步。以 32 個 OFDM 符號平均 LS 的等分布白雜訊模擬，取 928 個複數頻點。RC 與 RL 共用純電阻組的電阻，在 10 MHz 各串聯 −25 Ω 或 +25 Ω 電抗。未驗證實體電纜、固定底噪、老化或同步誤差。</p>
+</details>
+</section>
+<footer>本頁內嵌全部表格，可離線操作。<a href="../../experiments/channel_blend/protocol.md">事前判準</a>　<a href="../../experiments/channel_blend/README.md">模型和重現步驟</a>　<a href="../../results/channel_blend/v1/verified.json">驗證紀錄</a></footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__;
+const get=id=>document.getElementById(id);
+const names={E:"原版 LS-SVM",P:"相位補償",H2:"H² 回歸",M:"自適應混合",F:"固定四帶比例",Half:"各半混合",Scalar:"整譜自適應",Strict:"只用原訓練資料",Hplus:"H² 加校準資料",Perm:"錯配權重",Oracle:"理想下限"};
+const text=n=>n.toFixed(3);
+const signed=n=>(n>0?"+":n<0?"−":"")+(n!==0&&Math.abs(n)<.0005?Math.abs(n).toPrecision(2):text(Math.abs(n)));
+const tone=n=>n>0?"positive":n<0?"negative":"";
+const basis=["E","P","H2"],main=[...basis,"F"];
+const overall=data.summary.find(v=>v.group==="outside");
+const ext=data.cells.filter(c=>c.outside);
+const wins=x=>x.filter(r=>r.win).length;
+const numbers=(row,m)=>'<div class="'+(m==="M"?"main":"")+'"><span>'+names[m]+'</span><b>'+text(row[m])+' Ω</b><small>'+(m==="M"?"外推條件的合併誤差":"相對混合的差值 "+signed(row[m]-row.M))+'</small></div>';
+get("metrics").innerHTML=["M",...basis].map(m=>numbers(overall,m)).join("");
+const o=overall;
+const supports=basis.every(m=>o["adjlo_"+m]>0);
+get("answer").textContent=(supports?"校正後支持外推平均勝過原三者。":"校正後尚無法確認外推平均勝過原三者。")+"五次重訓有 "+o.fit_wins+" 次平均勝出。逐格合併後，混合同時勝出 "+wins(ext)+"/105 個外推條件，在完整網格中勝出 "+wins(data.cells)+"/175 格。";
+function table(head,rows){
+  return "<thead><tr>"+head.map(t=>"<th>"+t+"</th>").join("")+"</tr></thead><tbody>"+rows.join("")+"</tbody>";
+}
+function line(fields,cls=""){
+  return '<tr class="'+cls+'">'+fields.map(t=>"<td>"+t+"</td>").join("")+"</tr>";
+}
+const ci=(r,m,adj=false)=>{const p=adj?"adj":"";return "["+signed(r[p+"lo_"+m])+", "+signed(r[p+"hi_"+m])+"]"};
+const gap=(r,m)=>'<span class="'+tone(r[m]-r.M)+'">'+signed(r[m]-r.M)+'</span>';
+get("primary").innerHTML=table(["對照","對照誤差","改善量","98.75% 配對區間","混合勝出重訓數"],
+ main.map(m=>line([names[m],text(o[m]),gap(o,m),ci(o,m,true),o["nfit_"+m]+"/5"])));
+const conditions=["400-500","500-800","800-900","900-1000","1000-1100"],snrs=[0,5,10,15,20,25,30];
+const lengthLabel=l=>l.replace("-","–")+" m";
+const bandLabels=["1–8.25","8.25–15.5","15.5–22.75","22.75–30"];
+let lengthNow="900-1000",snrNow=20;
+function details(r){
+ const rows=["M",...main,"Scalar","Strict","Hplus"].map(m=>line([names[m],text(r[m]),text(r["p95_"+m]),m==="M"?"—":gap(r,m),main.includes(m)?ci(r,m):"—"],m==="M"?"ours":""));
+ const weights=bandLabels.map((label,i)=>{
+    const w=100*r["w"+(i+1)];
+    return '<div class="flex"><span>'+label+' MHz</span><b>'+w.toFixed(1)+'%</b></div><div class="track"><div class="fill" style="width:'+w+'%"></div></div>';
+ }).join("");
+ const best=names[r.best];
+ get("focus").innerHTML='<div class="flex"><h3>'+lengthLabel(r.length)+'　·　'+r.snr+' dB　·　'+get("load").selectedOptions[0].text+'</h3><small>原三者中最佳為'+best+'，混合對它的改善量為 '+signed(r.margin)+' Ω</small></div><div class="sides"><div class="scroll"><table>'+table(["方法","RMSE","P95","改善量","95% 配對區間"],rows)+'</table></div><div class="weights"><b>各頻帶相位補償的平均權重</b>'+weights+'<p class="note" style="margin-top:10px">紫色為相位補償，灰色為 H²。各帶包含 232 點。</p></div></div><p class="note">混合在 '+r.fit_wins+'/5 次重訓及 '+r.group_wins+'/180 個測試組中同時勝過三者。用真值逐筆選比例的理想下限為 '+text(r.Oracle)+' Ω。</p>';
+}
+function draw(){
+ const ref=get("ref").value;
+ const rows=data.cells.filter(r=>r.load===get("load").value);
+ const gain=r=>ref==="best"?r.margin:r[ref]-r.M;
+ const max=Math.max(1e-12,...rows.map(r=>Math.abs(gain(r))));
+ const at=(l,s)=>rows.find(r=>r.length===l&&r.snr===s);
+ get("caption").textContent=(ref==="best"?"三者中最低誤差":names[ref])+" − 自適應混合（Ω）";
+ let html="<thead><tr><th>線長 / SNR</th>"+snrs.map(s=>"<th>"+s+" dB</th>").join("")+"</tr></thead><tbody>";
+ for(const l of conditions){
+    html+='<tr><th scope="row">'+lengthLabel(l)+(at(l,0).outside?"<small>外推</small>":"")+'</th>';
+    for(const s of snrs){
+        const value=gain(at(l,s)),color=value>=0?"15,145,123":"207,90,39",alpha=.035+.23*Math.sqrt(Math.abs(value)/max);
+        const label=lengthLabel(l)+"，"+s+" dB，改善 "+signed(value)+" Ω";
+        html+='<td><button type="button" class="'+tone(value)+'" title="'+label+'" aria-label="'+label+'" style="background:rgba('+color+','+alpha+')" aria-pressed="'+(l===lengthNow&&s===snrNow)+'" data-l="'+l+'" data-s="'+s+'">'+signed(value)+'</button></td>';
+    }
+    html+="</tr>";
+ }
+ get("grid").innerHTML=html+"</tbody>";
+ const outer=rows.filter(r=>r.outside);
+ get("counts").textContent="此負載的 21 個外推條件中，混合有 "+outer.filter(r=>gain(r)>0).length+" 格勝過所選對照，"+wins(outer)+" 格同時勝過原三者。";
+ details(at(lengthNow,snrNow));
+}
+get("grid").addEventListener("click",ev=>{
+ const btn=ev.target.closest("button[data-l]");
+ if(!btn)return;
+ const old=get("grid").querySelector('[aria-pressed="true"]');
+ if(old)old.setAttribute("aria-pressed","false");
+ btn.setAttribute("aria-pressed","true");
+ lengthNow=btn.dataset.l;snrNow=Number(btn.dataset.s);
+ details(data.cells.find(r=>r.load===get("load").value&&r.length===lengthNow&&r.snr===snrNow));
+});
+for(const id of ["ref","load"])get(id).addEventListener("change",draw);
+draw();
+const notes={M:"四帶各自調整",F:"只在校準時選比例",Half:"各佔 50%",Scalar:"四帶共用一個動態比例",Strict:"原訓練家族做五折預測",Hplus:"加入校準資料重擬合",Perm:"診斷用，權重配給另一組樣本",Oracle:"診斷用，已知真值的最佳四帶比例"};
+get("controls").innerHTML=table(["模型","設定","誤差","相對混合的差值","組間 P95"],Object.keys(notes).map(m=>line([names[m],notes[m],text(o[m]),m==="M"?"—":gap(o,m),text(o["p95_"+m])],m==="M"?"ours":"")));
+get("bias").textContent="主要混合模型用每批額外 45 個線長校準，涵蓋所有負載和 SNR 類別。評估新增標記的影響時，請一起看僅用原訓練資料的版本和加入校準資料的 H²。";
+</script>
+</body>
+</html>

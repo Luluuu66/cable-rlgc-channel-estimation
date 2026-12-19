@@ -1,0 +1,7 @@
+{
+  "width": 2.0, "lam": 1e-6,
+  "length_m": [500,1000], "length_extension_m": 100,
+  "load_ohm": [25,100], "load_extension_ohm": 10,
+  "reference_hz": 10000000, "reactance_ohm": 25,
+  "bootstrap_seed": 3314, "bootstrap_draws": 10000
+}

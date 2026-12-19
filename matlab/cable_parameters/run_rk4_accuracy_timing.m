@@ -8,7 +8,7 @@ base=impedance_config;
 grids={base.frequency_hz,(1e6:625:30e6).'};
 configs={base,impedance_config_v2};
 results=cell(2,2);
-allTrials=table();
+trialBlocks=cell(2,2);
 for model=1:2
     for grid=1:2
         f=grids{grid}; cfg=configs{model};
@@ -53,7 +53,7 @@ for model=1:2
             'VariableNames',{'reference_version','frequency_count','max_h_abs_k','finite', ...
             'layer_steps','max_R_error_pct','max_L_error_pct','max_component_error_pct', ...
             'pass','selected_rk4_median_seconds'});
-        if isempty(allTrials), allTrials=trials; else, allTrials=[allTrials;trials]; end
+        trialBlocks{grid,model}=trials;
         results{model,grid}=struct('reference_version',model,'frequency_count',numel(f), ...
             'R_L_complex_tolerance_pct',100*tol,'selected_max_h_abs_k',stepCaps(selected), ...
             'steps_core_innersem_screen_outersem',steps(selected,:), ...
@@ -65,7 +65,7 @@ for model=1:2
         disp(results{model,grid});
     end
 end
-writetable(allTrials,fullfile(outDir,'rk4_accuracy_timing_trials.csv'));
+writetable(vertcat(trialBlocks{:}),fullfile(outDir,'rk4_accuracy_timing_trials.csv'));
 summary=struct('matlab_version',version,'computer',computer,'results',{results});
 fid=fopen(fullfile(outDir,'rk4_accuracy_timing.json'),'w','n','UTF-8'); assert(fid>=0);
 cleanup=onCleanup(@()fclose(fid));

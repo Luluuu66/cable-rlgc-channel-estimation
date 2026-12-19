@@ -1,0 +1,20 @@
+{
+  "cells": 350,
+  "shard_files": 35,
+  "checks": 180,
+  "C1_full_curves": 5400,
+  "adjusted_intervals": 4,
+  "max_rmse_diff": 9.85878045867139e-13,
+  "standardized_power": [
+    0.9994412308146822,
+    1.000521173651223
+  ],
+  "evaluated_files": {
+    "summary.csv": "74d8075a7e904c4e249fcb66032a9bd98868f5fa043bffa2cf0d31de10c0b6b2",
+    "cells.csv": "1ed9ffb8b790fec56c6e8ec1540490c64d1e91acb2a2b88581cf4142538ef153",
+    "fits.csv": "5877d905888e0e12302230a686ac2edf240279a0f7a33737409d4b45bf290129",
+    "rotation.csv": "78f1990adfaee56b6843fd5c08312e51666bee1e640084cc13d9c999cf46aefc",
+    "complete.json": "83977f04263ae9722132b099702e7da1bb4c476a5c6c2d07e3c24f6206439672",
+    "inference.json": "8ed78bc268cac60fa6ceeac50f9cf14d1bf92f9036f3c26243fa9c3735956593"
+  }
+}

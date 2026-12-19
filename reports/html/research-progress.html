@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XLPE 電纜智慧健康診斷｜研究主線與進度</title>
+<style>
+:root{--paper:#f6f8f5;--ink:#163740;--soft:#4e676a;--accent:#00675d;--line:#cfdfda;--tint:#e0efe9;--copper:#914413;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:auto;width:min(1200px,92%);color:var(--ink);background:var(--paper);font:16px/1.85 system-ui,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a,strong{color:var(--accent)}a{text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+a:hover{color:var(--copper)}
+#experiment-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--line)}
+#experiment-nav a{border-radius:28px;background:var(--tint);padding:7px 17px;font-size:15px;text-decoration:none;font-weight:650}
+#experiment-nav a:last-child{background:transparent;border:1px solid var(--line)}
+header{margin:32px 0;position:relative}
+small,code{font:600 14px/1.5 var(--mono);color:var(--soft)}
+small{color:var(--copper);letter-spacing:.12em}
+h1,h2,h3{line-height:1.4;text-wrap:balance;letter-spacing:-.025em}
+h1{font-size:clamp(28px,3.6vw,46px);margin:.16em 0 .4em}
+header p{margin:.55rem 0;max-width:64em;color:var(--soft)}
+header p:last-child{font-size:14px}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:40px;align-items:start}
+aside{position:sticky;top:16px;padding-top:18px;border-top:2px solid var(--ink);max-height:calc(100vh - 32px);overflow:auto}
+aside nav{margin-top:12px;display:grid;gap:4px}
+aside a{padding:9px 12px;font-size:15px;text-decoration:none;border-radius:14px;color:var(--ink);line-height:1.55}
+aside a:hover,aside a[aria-current]{color:var(--accent);background:var(--tint)}
+aside a[aria-current]{font-weight:700}
+.level-3{padding-left:20px;font-size:14px;color:var(--soft)}
+@media(min-width:1021px){aside a{text-wrap:balance}}
+@media(max-width:1020px){aside a{flex:none}}
+section{scroll-margin-top:12px;border-top:1px solid var(--line);padding:22px 0 36px}
+section:first-child{border-top:2px solid var(--ink)}
+h2,h3{margin:0 0 18px;font-size:clamp(22px,2.2vw,28px)}
+h3{font-size:clamp(20px,2vw,24px);color:var(--accent)}
+p{margin:14px 0}
+ul,ol{padding-left:1.5em}li{margin:.7em 0}li::marker{color:var(--accent);font-weight:700}
+.task{list-style:none;margin-left:-1.5em}.task b{color:var(--copper);background:#f6e8d9;border-radius:18px;padding:3px 10px;font-size:13px;margin-right:10px}
+blockquote{margin:20px 0 0;border-left:3px solid #b6653e;padding:10px 18px;background:#fbf2e8;border-radius:0 12px 12px 0}
+.table{margin:18px 0 24px;border-radius:16px;overflow:hidden;background:white}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;font-variant-numeric:tabular-nums}
+th,td{padding:13px 15px;text-align:left;vertical-align:top}
+thead{background:var(--tint)}tbody tr+tr{border-top:1px solid var(--line)}tbody tr:hover{background:#f1f8f6}
+section:first-child table{table-layout:fixed}section:first-child th:first-child{width:25%}
+section:first-child tbody tr:nth-child(2) th,section:first-child tbody tr:nth-child(3) th{font-size:14px;padding-left:22px}
+section:last-child th:first-child{width:5em}section:last-child td:nth-child(2){width:44%}
+footer{margin:16px 0 40px;text-align:right}
+@media(max-width:1020px){.layout{display:block}aside{position:static;border-top:0;padding:0;max-height:none}aside small{display:none}aside nav{display:flex;overflow-x:auto;gap:8px;padding:5px 4px;margin:0 0 18px}aside a{white-space:nowrap;background:var(--tint);padding:9px 13px!important}}
+@media(max-width:740px){
+body{font-size:16px;width:91%}header{margin:20px 0}#experiment-nav{padding:15px 0}#experiment-nav a{font-size:14px;padding:7px 12px}
+section{padding:20px 0}section:first-child table,section:first-child tbody,section:first-child tr,section:first-child th,section:first-child td{display:block;width:100%!important}
+section:first-child thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+section:first-child tr{padding:14px}section:first-child tbody tr th:first-child{font-size:17px;padding:3px 0 8px}
+section:first-child td{padding:4px 0}section:first-child td:nth-child(n+3):before{content:attr(data-label);display:block;color:var(--soft);font-size:13px;font-weight:650}
+table{font-size:14px}th,td{padding:10px 7px}section:last-child th:first-child{width:3em}section:last-child td:nth-child(2){width:45%}
+}
+@media print{body{width:100%;background:white;font-size:11pt}.layout{display:block}#experiment-nav,aside,footer{display:none}tr,blockquote{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body id="top">
+<nav id="experiment-nav" aria-label="實驗導覽"><a href="index.html">← 實驗首頁</a><a href="../../docs/experiment_log/研究主線與進度.md">Markdown 原稿 ↗</a></nav>
+<header><small>XLPE 電纜智慧健康診斷</small><h1>研究主線與進度</h1><p>這份文件整理三條長期研究主線、2026 年 12 月 19 日新增的兩個研究方向，以及各自的進度與下一步，供接續實驗和與指導教授討論時使用。</p><p><strong>目前集中做主線一「機器學習阻抗估計」。</strong> 方向 A 追查模型換了線長後為何失效，方向 B 利用這些發現設計改善方法。兩者都屬於主線一。主線二、三是後續應用，尚未驗證估測阻抗對診斷或定位有多少幫助。</p><p>研究判讀更新於 2026-12-19（台灣時間）｜<a href="../../docs/experiment_log/2026-12-19-roadmap.md">八個月研究規劃</a></p></header>
+<div class="layout">
+<aside><small>頁內導覽</small><nav aria-label="研究主線與工作順序"><a class="level-2" href="#part-1">研究全貌</a><a class="level-2" href="#part-2">主線一｜機器學習阻抗估計</a><a class="level-3" href="#part-3">方向 A｜特徵有效性與模型失效機制</a><a class="level-3" href="#part-4">方向 B｜物理啟發的阻抗估計方法</a><a class="level-2" href="#part-5">主線二｜電纜老化辨識</a><a class="level-2" href="#part-6">主線三｜異常偵測與故障定位</a><a class="level-2" href="#part-7">下一輪工作順序</a><a class="level-2" href="#part-8">實驗報告與發布進度</a></nav></aside>
+<main><section id="part-1"><h2>研究全貌</h2>
+<div class="table"><table><thead><tr><th scope="col">主線與方向</th><th scope="col">要回答的問題</th><th scope="col">目前進度</th><th scope="col">下一個可交付成果</th></tr></thead><tbody><tr><th scope="row"><a href="#part-2"><strong>一、機器學習阻抗估計</strong></a></th><td data-label="要回答的問題">只靠通道量測，能否估出電纜入口阻抗？</td><td data-label="目前進度">已完成四模型同條件比較及全頻 LS-SVM 特徵選用，獨立盲測 0.14927 Ω</td><td data-label="下一個可交付成果">分訊噪比與線長範圍驗證特徵的適用條件</td></tr><tr><th scope="row"><a href="#part-3">↳ <strong>A．特徵有效性與失效機制</strong></a></th><td data-label="要回答的問題">四頻帶為何有效？線長超出訓練範圍後，改善為何消失？</td><td data-label="目前進度">已完成配對實驗與誤差分析</td><td data-label="下一個可交付成果">固定資料量、改變線長涵蓋範圍的對照表</td></tr><tr><th scope="row"><a href="#part-4">↳ <strong>B．物理啟發的阻抗估計</strong></a></th><td data-label="要回答的問題">能否用相位補償與通道平方回歸改善外推？</td><td data-label="目前進度">兩模型混合已完成初驗，低電阻仍有弱點</td><td data-label="下一個可交付成果">新測試組上的低電阻及整體誤差比較</td></tr><tr><th scope="row"><a href="#part-5"><strong>二、電纜老化辨識</strong></a></th><td data-label="要回答的問題">能否辨認老化，進一步估計程度？</td><td data-label="目前進度">規劃中，待取得可信老化標記</td><td data-label="下一個可交付成果">試片與標記清單、健康與老化的辨識基準</td></tr><tr><th scope="row"><a href="#part-6"><strong>三、異常偵測與故障定位</strong></a></th><td data-label="要回答的問題">能否發現異常、判別類型並估計位置？</td><td data-label="目前進度">規劃中，待建立已知故障位置的案例</td><td data-label="下一個可交付成果">有無異常的對照結果、定位誤差分布</td></tr></tbody></table></div>
+</section>
+<section id="part-2"><h2>主線一｜機器學習阻抗估計</h2>
+<p><strong>目前做到哪裡</strong></p>
+<p>已用 MATLAB 建立健康 XLPE 電纜的分布參數（RLGC）與傳輸線模型，透過 OFDM 導頻估計通道頻率響應，再用 Python 從含雜訊的複數通道估計 928 個頻點的複數入口阻抗。評估指標為均方根誤差（RMSE），單位 Ω，越低越好。</p>
+<ul>
+<li><strong>實驗 01–06</strong> 已比較原始通道、VMD、PCA、分頻統計、不同訊噪比（SNR）與回歸模型。可由<a href="../../experiments/README.md">實驗流程</a>查各項設定。</li>
+<li><strong>實驗 12</strong> 固定 LS-SVM、原始通道加四頻帶統計及同一批驗證線長，資料從 600 增至 3,600 筆，驗證 RMSE 從 2.7427 降至 0.1441 Ω。3,600 筆中實際訓練 3,420 筆，對應 1,710 個線長，每個線長配兩個負載。這批驗證資料已反覆使用。<a href="../../docs/experiment_log/learning_curve_3600.md">學習曲線</a></li>
+<li><strong>實驗 14 模型比較</strong>　共用四種輸入與 128 維輸出，固定每格一組參數。使用原始通道加四頻帶統計時，盲測 RMSE 為 LS-SVM 1.66054、XGBoost 1.83599、LightGBM 1.83634、隨機森林 2.57458 Ω。三項相對 LS-SVM 的家族配對差異經六項校正後都高於零。真值投影下限達 1.65704 Ω，解釋了 LS-SVM 約 99.6% 的均方誤差。全頻樹模型未測。<a href="fair3600.html">完整結果</a> · <a href="../../docs/experiment_log/fair3600_plan.md">事前規格與偏離</a></li>
+<li><strong>實驗 14 特徵選用</strong>　從 15 組全頻 LS-SVM 輸入中，驗證集預選原始複數通道加全頻 dB 幅值平均與標準差。150 個新家族盲測為 0.14927 Ω，四頻帶為 0.15743 Ω。原盲測與實驗 13 先導資料有 105 個負載值重複、線長無交集。解封前另取新種子核對 150 個家族，分別為 0.14797、0.15817 Ω。兩批的改善主要來自 0 dB，15–30 dB 四頻帶略勝。分級判讀屬探索，含未收斂 VMD 的組合也只供探索。<a href="../../docs/experiment_log/fair3600.md">特徵與逐級結果</a> · <a href="../../results/14_fair_comparison/secondary.csv">配對區間</a></li>
+</ul>
+<p><strong>下一步</strong>　保留全頻統計為七級 SNR 等權的分布內基準。先依量測環境訂定 SNR 權重，再用新線長家族檢查高 SNR 下四頻帶的小幅優勢能否重現。外推和實測需各自驗證。</p>
+<blockquote><strong>讀數時先看測試條件。</strong> 0.1441 Ω 衡量訓練分布內的驗證精度。方向 B 的 3.9158 Ω 衡量另一批線長超出訓練範圍、含多種負載與雜訊的測試精度。這兩個數字不能直接比較模型優劣。</blockquote>
+</section>
+<section id="part-3"><h3>方向 A｜特徵有效性與模型失效機制</h3>
+<p><strong>目前做到哪裡</strong>　實驗 11、13、15 已比較訓練範圍內外的誤差，也檢查模型能否用既有訓練阻抗曲線組合出新曲線。實驗 15 在 20 dB 下，以 500 至未滿 900 m 訓練，得到以下配對結果。</p>
+<div class="table"><table><thead><tr><th scope="col">測試線長（含下界、不含上界）</th><th scope="col">原始複數通道</th><th scope="col">加連續四頻帶統計</th><th scope="col">加全頻統計</th></tr></thead><tbody><tr><th scope="row">800–900 m，範圍內</th><td data-label="原始複數通道">2.8977 Ω</td><td data-label="加連續四頻帶統計">1.6478 Ω</td><td data-label="加全頻統計">1.6014 Ω</td></tr><tr><th scope="row">900–1,000 m，範圍外</th><td data-label="原始複數通道">4.3200 Ω</td><td data-label="加連續四頻帶統計">4.3781 Ω</td><td data-label="加全頻統計">4.3849 Ω</td></tr></tbody></table></div>
+<p>現有對照支持整體幅值與核函數距離權重可以解釋大部分範圍內改善。四個連續頻帶的獨立優勢仍缺乏證據。跨過 900 m 後，訓練曲線能表示的阻抗形狀也受限。這裡的 900 m 是訓練資料的分界，沒有證據顯示電纜在此發生物理突變。</p>
+<p><strong>下一步</strong>　固定訓練線長數、負載、雜訊和模型，對照「集中在原區間」與「涵蓋更廣線長」兩種取樣方式。用同一批全新線長，分開報告兩組都涵蓋的區域、只有一組涵蓋的區域及兩組都未涵蓋的區域。同步比較實際誤差和訓練曲線可達的誤差下限，判斷下一輪應優先擴大資料涵蓋範圍，或改進模型預測方式。</p>
+<p><a href="../../docs/experiment_log/failure_diagnosis.md">失效分析</a> · <a href="../../docs/experiment_log/band_mechanism_study.md">四頻帶對照</a> · <a href="../../docs/experiment_log/band_verification.md">物理特性與誤差下限</a></p>
+</section>
+<section id="part-4"><h3>方向 B｜物理啟發的阻抗估計方法</h3>
+<p><strong>目前做到哪裡</strong>　先前實驗發現相位補償 LS-SVM 在鄰近長線、純電阻、20 dB 表現較好，合併多種外推條件後，直接用通道平方做逐頻複數回歸（H²）更好。因此實驗 16 讓模型依每筆通道特徵，自動調整這兩種預測在各頻帶的比例。</p>
+<p>實驗 16 使用 900 個全新測試線長、五次重訓。下表只比較同一輪的 105 個外推條件，涵蓋三個線長區間、五種負載及七級 SNR。</p>
+<div class="table"><table><thead><tr><th scope="col">方法</th><th scope="col">外推合併 RMSE</th></tr></thead><tbody><tr><th scope="row">原版 LS-SVM</th><td data-label="外推合併 RMSE">8.608 Ω</td></tr><tr><th scope="row">相位補償 LS-SVM</th><td data-label="外推合併 RMSE">5.281 Ω</td></tr><tr><th scope="row">H² 回歸</th><td data-label="外推合併 RMSE">4.300 Ω</td></tr><tr><th scope="row">固定四帶比例混合</th><td data-label="外推合併 RMSE">4.522 Ω</td></tr><tr><th scope="row">使用相同額外校準資料的 H² 回歸</th><td data-label="外推合併 RMSE">4.137 Ω</td></tr><tr><th scope="row"><strong>自適應混合</strong></th><td data-label="外推合併 RMSE"><strong>3.916 Ω</strong></td></tr></tbody></table></div>
+<ul>
+<li><strong>平均改善成立。</strong> 自適應混合相較原 H² 降低 8.94%。若 H² 也取得相同校準資料，差距縮小到 0.221 Ω。混合模型在校準時已接觸五類負載及七級 SNR，本輪驗證的是線長外推。</li>
+<li><strong>全面穩定勝出未成立。</strong> 五次重訓的外推平均都勝過原版、相位補償與 H²，但逐條件只在 57／105 格同時勝過三者。有 17 格即使用真值挑最佳混合比例也無法嚴格勝出，全部集中在 15–25 Ω 低電阻。</li>
+</ul>
+<p><strong>下一步</strong>　優先驗證加入原版 LS-SVM 作為第三個可選模型，能否改善低電阻情境。沿用相同校準預算，在全新測試組對照目前的兩模型混合與同樣經校準的 H²。事前固定判準，並列低電阻 RMSE、全部外推平均及第 95 百分位誤差。若改善只出現在部分條件，就明列適用範圍。再以同步時間偏差與固定接收端底噪檢查量測限制。</p>
+<p><a href="../../docs/experiment_log/phase_transfer.md">相位補償實驗</a> · <a href="../../experiments/channel_blend/protocol.md">混合模型事前規格</a> · <a href="../../docs/experiment_log/channel_blend.md">實驗 16 結果與限制</a></p>
+</section>
+<section id="part-5"><h2>主線二｜電纜老化辨識</h2>
+<p><strong>目前做到哪裡</strong>　已有健康電纜的通道與阻抗基準，可用來研究線長、負載或雜訊改變時，健康電纜會不會被誤判。現有成果尚未用具獨立老化標記的試片驗證辨識率或老化程度。RC、RL 是末端負載條件，不能當作老化標記。</p>
+<p><strong>接下來要做</strong></p>
+<ol>
+<li>與指導教授確認可取得的健康及老化試片、老化程度依據、量測方式與重複量測次數。自然老化、人工加速老化與局部損傷分開記錄。</li>
+<li>先做健康與老化二分類。按實體電纜或試片切分資料，讓同一試片的重複量測留在同一組。比較只用通道、只用估測阻抗及兩者合併，在相同健康誤報率下的檢出率。</li>
+<li>若有可信的分級標記，再研究老化程度。若尚無試片，先交付健康條件下的誤報分析，保留老化辨識結論。</li>
+</ol>
+</section>
+<section id="part-6"><h2>主線三｜異常偵測與故障定位</h2>
+<p><strong>目前做到哪裡</strong>　已具備健康線路模型與改變末端負載的模擬能力。<a href="../../experiments/08_fault_detection/">實驗 08</a> 目前為預留目錄。尚未以已知故障類型與距離驗證偵測、分類或定位。估出整條電纜的長度，也不能據此推算故障發生在哪一段。</p>
+<p><strong>接下來要做</strong></p>
+<ol>
+<li>先選一種局部異常建立最小模擬案例，例如在已知位置插入局部阻抗變化。保留同線長、同負載的健康對照，記錄從量測端到異常點的真實距離。</li>
+<li>先驗證「有沒有異常」，報告檢出率及健康誤報率。另用正常負載切換測試誤報，避免把末端變化誤認成線路故障。</li>
+<li>再驗證「發生在哪裡」。保留未參與訓練的位置與線長，報告定位絕對誤差（m）、相對線長誤差及漏檢率。取得多種可信故障標記後，再比較類型辨識能力。</li>
+</ol>
+</section>
+<section id="part-7"><h2>下一輪工作順序</h2>
+<ul>
+<li class="task"><b>完成</b><strong>主線一模型與特徵比較</strong>　實驗 14 已分開報告共同輸出排名、壓縮下限及全頻 LS-SVM 特徵結果，並完成第二批核對。</li>
+<li class="task"><b>待辦</b><strong>優先處理方向 B 的低電阻限制</strong>　用新資料比較兩模型與三模型混合，保留同等校準條件的 H² 基準。</li>
+<li class="task"><b>待辦</b><strong>接續方向 A 的涵蓋範圍對照</strong>　判斷增加同一範圍的資料或擴大線長範圍，何者更能降低外推誤差。</li>
+<li class="task"><b>待辦</b><strong>準備主線二、三的資料</strong>　與指導教授確認試片、標記與量測條件，另設計具位置真值的故障模擬。兩條應用線可以分別起步。</li>
+</ul>
+<p>以上順序為依本次結果提出的建議。現有提案範本（僅存本機）聚焦跨線長的阻抗估計。老化辨識、故障定位及實體量測的執行範圍仍待確認。後續更新以各實驗紀錄為準。</p>
+</section>
+<section id="part-8"><h2>實驗報告與發布進度</h2>
+<p>下表隨實驗首頁同步更新。「已有報告」表示本機可查閱結果，各項假設的判斷與限制請見上方研究紀錄。</p>
+<div class="table"><table><thead><tr><th scope="col">實驗</th><th scope="col">報告</th><th scope="col">發布進度</th></tr></thead><tbody><tr><th scope="row">01</th><td data-label="報告"><a href="%E9%98%BB%E6%8A%97%E5%9B%9E%E6%AD%B8%E5%AF%A6%E9%A9%97%E5%A0%B1%E5%91%8A.html">阻抗反演基準</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">02</th><td data-label="報告"><a href="VMD%E6%B6%88%E8%9E%8D%E5%AF%A6%E9%A9%97.html">VMD 特徵消融</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">03</th><td data-label="報告"><a href="SNR%E6%8A%97%E9%9B%9C%E8%A8%8A%E5%AF%A6%E9%A9%97.html">訊噪比與抗雜訊</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">04</th><td data-label="報告"><a href="pca.html">主成分分析</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">05</th><td data-label="報告"><a href="%E7%B5%B1%E8%A8%88%E8%88%87PCA%E7%89%B9%E5%BE%B5%E8%9E%8D%E5%90%88.html">統計與 PCA 特徵融合</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">06</th><td data-label="報告"><a href="%E5%82%B3%E7%B5%B1%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E6%AF%94%E8%BC%83.html">傳統機器學習比較</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">07</th><td data-label="報告">深度學習</td><td data-label="發布進度">預留</td></tr><tr><th scope="row">08</th><td data-label="報告">故障偵測</td><td data-label="發布進度">預留</td></tr><tr><th scope="row">09</th><td data-label="報告">多任務學習</td><td data-label="發布進度">預留</td></tr><tr><th scope="row">10</th><td data-label="報告">物理約束</td><td data-label="發布進度">預留</td></tr><tr><th scope="row">11</th><td data-label="報告"><a href="generalization.html">未見線長與負載的泛化</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">12</th><td data-label="報告"><a href="learning-curve.html">學習曲線</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">13</th><td data-label="報告"><a href="length-pilot.html">900 m 邊界的配對先導</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">14</th><td data-label="報告"><a href="fair3600.html">3,600 筆模型與特徵比較</a></td><td data-label="發布進度">盲測 RMSE　共同 128 維 LS128_E 1.66054 Ω、LS-SVM 全輸出 LS_G 0.14927 Ω</td></tr><tr><th scope="row">15</th><td data-label="報告"><a href="band-physics.html">四頻段統計的作用</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">16</th><td data-label="報告"><a href="channel_blend.html">通道特徵自適應混合</a></td><td data-label="發布進度">已有報告</td></tr><tr><th scope="row">φ</th><td data-label="報告"><a href="phase_transfer.html">相位補償與跨線長測試</a></td><td data-label="發布進度">已有報告</td></tr></tbody></table></div></section></main>
+</div>
+<footer><a href="#top">回到頁首 ↑</a></footer>
+<script>
+const entries = [...document.querySelectorAll('aside a')];
+function trackSection(){
+  const current = entries.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=90).pop() || entries[0];
+  for(const a of entries) {
+    if(a===current)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+}
+trackSection();
+window.addEventListener('scroll', trackSection, {passive:true});
+</script>
+</body></html>

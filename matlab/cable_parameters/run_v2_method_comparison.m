@@ -97,7 +97,7 @@ end
 function plot_comparison(data, outputFile)
 % Configure the canvas and axes explicitly to retain a 10% top margin.
 fig = figure('Visible','off', 'Color','white', 'Position',[100,100,1080,595]);
-closeFigure = onCleanup(@() close(fig)); %#ok<NASGU>
+closeFigure = onCleanup(@() close(fig));
 fMHz = data.f_Hz/1e6;
 marks = unique([1:100:height(data), height(data)]);
 fontName = get(groot, 'defaultAxesFontName');
@@ -142,7 +142,7 @@ set(findall(fig,'Type','axes'),'Color','white','XColor','black','YColor','black'
 set(findall(fig,'Type','legend'),'Color','white','TextColor','black');
 set(findall(fig,'Type','text'),'Color','black');
 set(findall(fig,'-property','FontName'),'FontName',fontName);
-set(fig,'PaperPositionMode','auto','InvertHardcopy','off');
+set(fig,'PaperPositionMode','auto');
 print(fig, outputFile, '-dpng', '-r200');
 end
 

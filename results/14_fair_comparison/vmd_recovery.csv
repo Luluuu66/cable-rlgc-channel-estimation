@@ -1,0 +1,9 @@
+group,snr,row,initialization,cap,status,iterations
+vmd,25,1386,grid,4000,1,2443
+vmd,25,3583,grid,4000,1,2957
+vmd,30,2654,grid,4000,0,4000
+vmd,30,2756,grid,4000,0,4000
+vmd,30,2654,grid,8000,0,8000
+vmd,30,2756,grid,8000,0,8000
+vmd,30,2654,peaks,8000,0,8000
+vmd,30,2756,peaks,8000,0,8000

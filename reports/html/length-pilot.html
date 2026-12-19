@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13　900 m 邊界的配對先導｜電纜阻抗反演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#17343e;font:17px/1.8 system-ui,"Microsoft JhengHei",sans-serif}
+main{width:min(920px,90%);margin:32px auto 80px}h1,h2{line-height:1.4;letter-spacing:-.02em}
+h1{font-size:clamp(28px,5vw,44px);margin:.3em 0}h2{font-size:22px;margin:2em 0 .6em}
+b,a,strong{color:#00695f}a{text-underline-offset:4px}.intro{font-size:1.15em;max-width:42em}
+.scroll{overflow:auto;background:white;border-radius:16px;margin:18px 0}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font:16px/1.6 Consolas,"Microsoft JhengHei",monospace}
+th,td{padding:11px 17px;text-align:right;border-bottom:1px solid #e3ebe9}th:first-child{text-align:left}
+thead{background:#deeee9}tbody tr:hover{background:#f1f8f6}img{width:100%;border-radius:14px}
+footer,.links{margin-top:30px;border-top:1px solid #cedbd9;padding-top:18px;font-size:15px;color:#49616b}
+.links{display:flex;gap:16px;flex-wrap:wrap}summary{cursor:pointer;font-weight:bold}details{margin:16px 0}
+</style><body><!--catalog-start--><div id="experiment-nav" role="navigation" aria-label="實驗導覽"><style>#experiment-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:1120px;margin:12px auto;padding:0 4%;font:600 15px/1.6 system-ui,sans-serif}#experiment-nav a{color:#00655b;background:#e0f0eb;text-decoration:none;border-radius:30px;padding:8px 15px}#experiment-nav a:hover{text-decoration:underline}@media print{#experiment-nav{display:none}}</style><a href="index.html">← 實驗首頁</a></div><!--catalog-end--><main><b>XLPE　/　實驗 13</b><h1>900 m 邊界的配對先導</h1>
+<p class="intro">20 dB 下，原始通道加四帶統計的內區 RMSE 為 <strong>1.5904 Ω</strong>，跨過 900 m 訓練邊界後為 <strong>4.3014 Ω</strong>。</p><h2>相同負載，兩個線長區間</h2><p>使用 420 筆訓練、90 筆驗證，線長介於 500 至 900 m。測試含 45 對線長，每對共用兩個負載。內區為 800 至 900 m，外區為 900 至 1,000 m，皆不含右端點。</p><div class="scroll"><table><thead><tr><th scope="col">輸入或參照</th><th scope="col">內區 RMSE（Ω）</th><th scope="col">外區 RMSE（Ω）</th></tr></thead><tbody><tr><th scope="row">訓練平均</th><td>4.7906</td><td>4.2238</td></tr><tr><th scope="row">A　原始通道</th><td>2.9258</td><td>4.2256</td></tr><tr><th scope="row">E　原始通道＋四帶統計</th><td>1.5904</td><td>4.3014</td></tr><tr><th scope="row">D　原始通道＋VMD</th><td>2.3467</td><td>4.4436</td></tr><tr><th scope="row">S　只用四帶統計</th><td>4.5991</td><td>4.2490</td></tr><tr><th scope="row">G　原始通道＋全頻統計</th><td>1.5382</td><td>4.3073</td></tr><tr><th scope="row">P　打亂頻點後分組</th><td>1.5471</td><td>4.3069</td></tr></tbody></table></div><h2>四帶統計的改善是否延續？</h2><p>以原始通道 A 減去四帶 E 的 RMSE，正值代表 E 較低。外區減內區衡量改善量跨界後的變化。配對重抽保留同一組的兩個負載與兩區觀測。</p><div class="scroll"><table><thead><tr><th scope="col">比較</th><th scope="col">改善量（Ω）</th><th scope="col">95% 配對區間（Ω）</th></tr></thead><tbody><tr><th scope="row">內區</th><td>1.3354</td><td>1.0795 至 1.6250</td></tr><tr><th scope="row">外區</th><td>-0.0757</td><td>-0.0938 至 -0.0578</td></tr><tr><th scope="row">外區減內區</th><td>-1.4111</td><td>-1.6953 至 -1.1609</td></tr></tbody></table></div><p>P 合併 20 組置換的平方損失。這是配對先導研究，900 m 是抽樣分界，尚無證據顯示物理特性在此突變。</p><p class="links"><a href="../../results/13_length_pilot/summary.csv">全部模型 ↗</a><a href="../../results/13_length_pilot/contrasts.csv">所有配對 ↗</a><a href="../../results/13_length_pilot/validation_grid.csv">驗證選參 ↗</a></p>
+<footer>健康電纜 v2 模擬。阻抗 RMSE 以複數誤差的模長平方取平均後開根號，單位為 Ω。研究尚未驗證實體電纜或老化辨識。</footer>
+</main></body></html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><!--title--></title>
+<style>
+:root{--paper:#f6f8f5;--ink:#163740;--soft:#4e676a;--accent:#00675d;--line:#cfdfda;--tint:#e0efe9;--copper:#914413;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:auto;width:min(1200px,92%);color:var(--ink);background:var(--paper);font:16px/1.85 system-ui,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a,strong{color:var(--accent)}a{text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+a:hover{color:var(--copper)}
+#experiment-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--line)}
+#experiment-nav a{border-radius:28px;background:var(--tint);padding:7px 17px;font-size:15px;text-decoration:none;font-weight:650}
+#experiment-nav a:last-child{background:transparent;border:1px solid var(--line)}
+header{margin:32px 0;position:relative}
+small,code{font:600 14px/1.5 var(--mono);color:var(--soft)}
+small{color:var(--copper);letter-spacing:.12em}
+h1,h2,h3{line-height:1.4;text-wrap:balance;letter-spacing:-.025em}
+h1{font-size:clamp(28px,3.6vw,46px);margin:.16em 0 .4em}
+header p{margin:.55rem 0;max-width:64em;color:var(--soft)}
+header p:last-child{font-size:14px}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:40px;align-items:start}
+aside{position:sticky;top:16px;padding-top:18px;border-top:2px solid var(--ink);max-height:calc(100vh - 32px);overflow:auto}
+aside nav{margin-top:12px;display:grid;gap:4px}
+aside a{padding:9px 12px;font-size:15px;text-decoration:none;border-radius:14px;color:var(--ink);line-height:1.55}
+aside a:hover,aside a[aria-current]{color:var(--accent);background:var(--tint)}
+aside a[aria-current]{font-weight:700}
+.level-3{padding-left:20px;font-size:14px;color:var(--soft)}
+@media(min-width:1021px){aside a{text-wrap:balance}}
+@media(max-width:1020px){aside a{flex:none}}
+section{scroll-margin-top:12px;border-top:1px solid var(--line);padding:22px 0 36px}
+section:first-child{border-top:2px solid var(--ink)}
+h2,h3{margin:0 0 18px;font-size:clamp(22px,2.2vw,28px)}
+h3{font-size:clamp(20px,2vw,24px);color:var(--accent)}
+p{margin:14px 0}
+ul,ol{padding-left:1.5em}li{margin:.7em 0}li::marker{color:var(--accent);font-weight:700}
+.task{list-style:none;margin-left:-1.5em}.task b{color:var(--copper);background:#f6e8d9;border-radius:18px;padding:3px 10px;font-size:13px;margin-right:10px}
+blockquote{margin:20px 0 0;border-left:3px solid #b6653e;padding:10px 18px;background:#fbf2e8;border-radius:0 12px 12px 0}
+.table{margin:18px 0 24px;border-radius:16px;overflow:hidden;background:white}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;font-variant-numeric:tabular-nums}
+th,td{padding:13px 15px;text-align:left;vertical-align:top}
+thead{background:var(--tint)}tbody tr+tr{border-top:1px solid var(--line)}tbody tr:hover{background:#f1f8f6}
+section:first-child table{table-layout:fixed}section:first-child th:first-child{width:25%}
+section:first-child tbody tr:nth-child(2) th,section:first-child tbody tr:nth-child(3) th{font-size:14px;padding-left:22px}
+section:last-child th:first-child{width:5em}section:last-child td:nth-child(2){width:44%}
+footer{margin:16px 0 40px;text-align:right}
+@media(max-width:1020px){.layout{display:block}aside{position:static;border-top:0;padding:0;max-height:none}aside small{display:none}aside nav{display:flex;overflow-x:auto;gap:8px;padding:5px 4px;margin:0 0 18px}aside a{white-space:nowrap;background:var(--tint);padding:9px 13px!important}}
+@media(max-width:740px){
+body{font-size:16px;width:91%}header{margin:20px 0}#experiment-nav{padding:15px 0}#experiment-nav a{font-size:14px;padding:7px 12px}
+section{padding:20px 0}section:first-child table,section:first-child tbody,section:first-child tr,section:first-child th,section:first-child td{display:block;width:100%!important}
+section:first-child thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+section:first-child tr{padding:14px}section:first-child tbody tr th:first-child{font-size:17px;padding:3px 0 8px}
+section:first-child td{padding:4px 0}section:first-child td:nth-child(n+3):before{content:attr(data-label);display:block;color:var(--soft);font-size:13px;font-weight:650}
+table{font-size:14px}th,td{padding:10px 7px}section:last-child th:first-child{width:3em}section:last-child td:nth-child(2){width:45%}
+}
+@media print{body{width:100%;background:white;font-size:11pt}.layout{display:block}#experiment-nav,aside,footer{display:none}tr,blockquote{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body id="top">
+<nav id="experiment-nav" aria-label="實驗導覽"><a href="index.html">← 實驗首頁</a><a href="../../docs/experiment_log/研究主線與進度.md">Markdown 原稿 ↗</a></nav>
+<header><small><!--project--></small><h1><!--heading--></h1><!--intro--></header>
+<div class="layout">
+<aside><small>頁內導覽</small><nav aria-label="研究主線與工作順序"><!--nav--></nav></aside>
+<main><!--body--></main>
+</div>
+<footer><a href="#top">回到頁首 ↑</a></footer>
+<script>
+const entries = [...document.querySelectorAll('aside a')];
+function trackSection(){
+  const current = entries.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=90).pop() || entries[0];
+  for(const a of entries) {
+    if(a===current)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+}
+trackSection();
+window.addEventListener('scroll', trackSection, {passive:true});
+</script>
+</body></html>

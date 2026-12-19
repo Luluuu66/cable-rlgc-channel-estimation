@@ -57,9 +57,6 @@ caseResults = cell(4,1); selected = [];
 for j = 1:4
     if parameterModel~="teaching"
         channel=layered_channel_model(parameters,lengths(j),loads(j));
-        if parameterModel=="layered_v2"
-            channel.parameter_source='E_ref_L_v2_layered_bessel_and_radial_admittance';
-        end
     else
         channel = plc_channel_demo(struct('length_m',lengths(j), ...
             'load_ohm',loads(j),'frequency_hz',f));

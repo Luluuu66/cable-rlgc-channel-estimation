@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04　主成分分析與阻抗預測｜電纜阻抗反演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#17343e;font:17px/1.8 system-ui,"Microsoft JhengHei",sans-serif}
+main{width:min(920px,90%);margin:32px auto 80px}h1,h2{line-height:1.4;letter-spacing:-.02em}
+h1{font-size:clamp(28px,5vw,44px);margin:.3em 0}h2{font-size:22px;margin:2em 0 .6em}
+b,a,strong{color:#00695f}a{text-underline-offset:4px}.intro{font-size:1.15em;max-width:42em}
+.scroll{overflow:auto;background:white;border-radius:16px;margin:18px 0}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font:16px/1.6 Consolas,"Microsoft JhengHei",monospace}
+th,td{padding:11px 17px;text-align:right;border-bottom:1px solid #e3ebe9}th:first-child{text-align:left}
+thead{background:#deeee9}tbody tr:hover{background:#f1f8f6}img{width:100%;border-radius:14px}
+footer,.links{margin-top:30px;border-top:1px solid #cedbd9;padding-top:18px;font-size:15px;color:#49616b}
+.links{display:flex;gap:16px;flex-wrap:wrap}summary{cursor:pointer;font-weight:bold}details{margin:16px 0}
+</style><body><!--catalog-start--><div id="experiment-nav" role="navigation" aria-label="實驗導覽"><style>#experiment-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:1120px;margin:12px auto;padding:0 4%;font:600 15px/1.6 system-ui,sans-serif}#experiment-nav a{color:#00655b;background:#e0f0eb;text-decoration:none;border-radius:30px;padding:8px 15px}#experiment-nav a:hover{text-decoration:underline}@media print{#experiment-nav{display:none}}</style><a href="index.html">← 實驗首頁</a><a href="PCA%E8%88%87%E6%B7%B7%E5%90%88SNR%E5%AE%8C%E6%95%B4%E6%AF%94%E8%BC%83.html">混合 SNR 互動比較</a></div><!--catalog-end--><main><b>XLPE　/　實驗 04</b><h1>主成分分析與阻抗預測</h1>
+<p class="intro">20 dB 下，八個主成分保留對數幅值變異的 99.34%。只用這八個分數時測試 RMSE 為 <strong>5.3283 Ω</strong>，保留原始通道後為 <strong>3.1270 Ω</strong>。</p><h2>同一批家族的驗證與測試</h2><div class="scroll"><table><thead><tr><th scope="col">LS-SVM 輸入</th><th scope="col">驗證 RMSE（Ω）</th><th scope="col">測試 RMSE（Ω）</th></tr></thead><tbody><tr><th scope="row">原始通道 H</th><td>3.9388</td><td>3.9990</td></tr><tr><th scope="row">H ＋ VMD</th><td>3.3811</td><td>3.6345</td></tr><tr><th scope="row">H ＋ 四帶統計</th><td>2.8920</td><td>2.9007</td></tr><tr><th scope="row">只用 VMD</th><td>5.8328</td><td>6.0064</td></tr><tr><th scope="row">只用幅值 PCA</th><td>4.8722</td><td>5.3283</td></tr><tr><th scope="row">H ＋ 幅值 PCA</th><td>3.0368</td><td>3.1270</td></tr><tr><th scope="row">只用實虛部 PCA</th><td>3.9959</td><td>4.4942</td></tr><tr><th scope="row">H ＋ 實虛部 PCA</th><td>3.8912</td><td>3.9117</td></tr></tbody></table></div><p>把通道的實部與虛部串接後，八個主成分保留 22.85% 的變異。兩種 PCA 都只用訓練資料估計方向，固定八維以和 VMD、四帶統計比較。輸入變異保留率無法直接代表阻抗預測能力。</p><p>600 筆資料依線長分成 210 個訓練家族、45 個驗證家族與 45 個測試家族。每個家族有兩個負載，測試家族已用於先前探索。</p><p class="links"><a href="../../results/04_pca/metrics.csv">完整指標 ↗</a><a href="../../results/04_pca/variance.csv">各主成分解釋變異 ↗</a><a href="../../results/04_pca/paired.csv">配對比較 ↗</a></p>
+<footer>健康電纜 v2 模擬。阻抗 RMSE 以複數誤差的模長平方取平均後開根號，單位為 Ω。研究尚未驗證實體電纜或老化辨識。</footer>
+</main></body></html>

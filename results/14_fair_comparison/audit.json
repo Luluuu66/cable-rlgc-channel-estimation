@@ -1,0 +1,24 @@
+{
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "scikit-learn": "1.5.2",
+  "xgboost": "2.1.4",
+  "lightgbm": "4.6.0",
+  "train_families": 1710,
+  "validation_families": 45,
+  "unused_legacy_test": 45,
+  "used_train_rows": 23940,
+  "grid": 928,
+  "basis_variance": 0.9288447440217248,
+  "baseline": 0.14411149708078405,
+  "floor": 1.8176129447674796,
+  "checked_E_queries": [
+    0,
+    97,
+    215,
+    302,
+    448,
+    522,
+    629
+  ]
+}
